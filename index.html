@@ -505,6 +505,7 @@
       font-size: 13px;
       color: var(--muted);
       min-height: 20px;
+      text-wrap: balance;
     }
 
     .progress-wrap {
@@ -778,11 +779,67 @@
     .pouch-emoji { font-size: 30px; margin-top: 8px; }
     .pouch-label { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
     .pouch.is-opened .pouch-emoji { font-size: 18px; margin-top: 0; }
-    .pouch.is-opened .pouch-mini-title { font-size: 11px; line-height: 1.3; font-weight: 700; color: #fff; }
+    .pouch.is-opened .pouch-mini-title { font-size: 11px; line-height: 1.3; font-weight: 700; color: #fff; text-wrap: balance; }
     .pouch.is-official {
       border-style: solid;
       border-color: var(--accent);
-      background: rgba(255, 224, 130, 0.18);
+      background: rgba(255, 224, 130, 0.2);
+      box-shadow: 0 0 18px rgba(245, 197, 99, 0.28);
+    }
+
+    .pouch.is-locked {
+      opacity: 0.62;
+      filter: grayscale(0.35);
+      cursor: not-allowed;
+    }
+
+    .pouch.is-missed {
+      background: rgba(0, 0, 0, 0.22);
+      border-style: dotted;
+      border-color: rgba(255, 255, 255, 0.34);
+      opacity: 0.78;
+      box-shadow: none;
+    }
+
+    .pouch.is-missed .pouch-emoji { font-size: 18px; margin-top: 0; }
+    .pouch.is-missed .pouch-mini-title { font-size: 10.5px; line-height: 1.3; font-weight: 700; color: #fff; text-wrap: balance; }
+    .pouch.is-missed::before,
+    .pouch.is-missed::after { display: none; }
+
+    .tuimu-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .tuimu-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .scanner-btn.is-troll-fail {
+      background: conic-gradient(from 0deg, #ff6b6b var(--prog, 0%), rgba(255, 107, 107, 0.16) 0%) !important;
+      box-shadow: 0 0 38px rgba(255, 107, 107, 0.48) !important;
+    }
+
+    .progress-bar-fill.is-drop {
+      background: linear-gradient(90deg, #dc2626, #f97316, #fbbf24);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-meta .is-warn {
+      color: #fca5a5;
+      font-weight: 700;
     }
 
     .reveal-card {
@@ -1450,7 +1507,10 @@
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 120;
-      white-space: nowrap;
+      white-space: normal;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      line-height: 1.4;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
@@ -1555,8 +1615,9 @@
     <section id="screen-tuimu" class="screen" aria-label="Xé Túi Mù 2027">
       <div class="card">
         <span class="pill">🎁 Xé Túi Mù 2027</span>
-        <h2 class="stage-title">Chọn 1 túi theo nhân phẩm đầu năm</h2>
-        <p id="tuimuSub" style="font-size:13.5px;color:var(--muted);margin:0;">Chạm vào túi bất kỳ để xé (túi đầu tiên là quà chính thức ghi vào hoá đơn!)</p>
+        <h2 class="stage-title">Chọn 3 túi theo nhân phẩm đầu năm</h2>
+        <p id="tuimuSub" style="font-size:13.5px;color:var(--muted);margin:0;">Bạn chỉ được xé 3 túi — túi đầu tiên là quà chính thức ghi vào hoá đơn!</p>
+        <div id="tuimuCounter" class="tuimu-counter">Lượt mở: 0 / 3</div>
 
         <div id="pouchGrid" class="pouch-grid"></div>
 
@@ -1564,12 +1625,16 @@
           <div>
             <span id="revealTier" class="tier-badge">SSR</span>
             <span id="revealOfficial" class="reveal-official-tag hidden">Chính thức</span>
+            <span id="revealMissed" class="reveal-official-tag hidden" style="color:#cbd5e1;">Đã bỏ lỡ</span>
           </div>
           <div id="revealTitle" class="reveal-title"></div>
           <p id="revealDesc" class="reveal-desc"></p>
         </div>
 
-        <button id="btnToFinaleFromBox" class="btn btn-primary btn-block hidden" type="button">Xem Hóa Đơn 2026 →</button>
+        <div class="tuimu-actions">
+          <button id="btnRevealRest" class="btn btn-ghost btn-block hidden" type="button">👀 Xem 3 túi bị bỏ lỡ</button>
+          <button id="btnToFinaleFromBox" class="btn btn-primary btn-block hidden" type="button">Xem Hóa Đơn 2026 →</button>
+        </div>
       </div>
     </section>
 
@@ -2764,10 +2829,25 @@
       let scanProgress = 0;
       let scanHolding = false;
       let scanFrozen = false;
+      let scanTrollStage = 0; // 0 -> drop to 86%, 1 -> drop to 93%, 2 -> final stuck + error alert
+      let scanRecovering = false;
       let scanRaf = null;
       let lastTickPct = 0;
       let quickTaps = 0;
       let autoScanning = false;
+
+      const TROLL_DROPS = [
+        {
+          dropTo: 86,
+          hint: "Ủa trượt tay à?! Chạm giữ lại lần nữa đi! 😅",
+          label: "Phát hiện tay hơi run... tụt về 86%!"
+        },
+        {
+          dropTo: 93,
+          hint: "Vẫn chưa đủ thành tâm! Giữ phát cuối xem nào! 🤨",
+          label: "Sắp được rồi... nhưng lại tụt về 93%!"
+        }
+      ];
 
       function updateScanUI(p) {
         scanBar.style.width = `${p.toFixed(1)}%`;
@@ -2776,34 +2856,69 @@
       }
 
       function triggerScanStuck() {
-        scanFrozen = true;
         scanHolding = false;
         autoScanning = false;
         scanBtn.classList.remove("is-holding");
-        scanBtn.classList.add("is-stuck");
         updateScanUI(99.9);
-        scanLabel.textContent = "Phát hiện bất thường...";
-        scanHint.textContent = "Ơ kìa, đứng hình luôn rồi!";
         introCard.classList.add("is-shaking");
         setTimeout(() => introCard.classList.remove("is-shaking"), 520);
         sfx("error");
         try { if (navigator.vibrate) navigator.vibrate([40, 40, 80]); } catch (_) {}
+
+        // Troll fake-outs before finally revealing the continue button!
+        if (scanTrollStage < TROLL_DROPS.length) {
+          const drop = TROLL_DROPS[scanTrollStage];
+          scanTrollStage++;
+          scanRecovering = true;
+          scanBtn.classList.add("is-troll-fail");
+          scanPct.classList.add("is-warn");
+          scanLabel.textContent = "Đang xác thực... 99.9%...";
+          scanHint.textContent = "Đứng hình rồi... khoan đã...";
+
+          // Pause awkwardly at 99.9% so the victim really feels the lag/troll
+          setTimeout(() => {
+            scanBar.classList.add("is-drop");
+            scanProgress = drop.dropTo;
+            lastTickPct = drop.dropTo;
+            updateScanUI(drop.dropTo);
+            scanLabel.textContent = drop.label;
+            scanHint.textContent = drop.hint;
+            sfx("boing");
+
+            setTimeout(() => {
+              scanBar.classList.remove("is-drop");
+              scanBtn.classList.remove("is-troll-fail");
+              scanPct.classList.remove("is-warn");
+              scanRecovering = false;
+            }, 520);
+          }, 720);
+          return;
+        }
+
+        // 3rd time hitting 99.9% -> finally concede & reveal the funny error + button!
+        scanFrozen = true;
+        scanBtn.classList.add("is-stuck");
+        scanPct.classList.add("is-warn");
+        scanLabel.textContent = "Chịu thua luôn rồi...";
+        scanHint.textContent = "Thôi hết trêu rồi, đọc thông báo đi! 😂";
 
         setTimeout(() => {
           errorText.textContent = MODE.errorText;
           btnAfterError.textContent = MODE.errorBtn;
           errorAlert.classList.add("show");
           try { errorAlert.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
-        }, 380);
+        }, 420);
       }
 
       function stepScan() {
-        if (scanFrozen) return;
+        if (scanFrozen || scanRecovering) return;
         if (scanHolding || autoScanning) {
-          // Fast up to 85%, then suspense crawl to 99.9%
-          const step = scanProgress < 80 ? 1.45 : scanProgress < 95 ? 0.65 : 0.35;
+          // Stage 0 climbs steadily; Stage 1 & 2 climb quickly from 86%/93% back to 99.9%
+          const step = scanTrollStage === 0
+            ? (scanProgress < 80 ? 1.55 : scanProgress < 95 ? 0.65 : 0.34)
+            : (scanProgress < 96 ? 0.95 : 0.42);
           scanProgress = Math.min(99.9, scanProgress + step);
-          if (scanProgress - lastTickPct >= 14) {
+          if (scanProgress - lastTickPct >= 10) {
             lastTickPct = scanProgress;
             sfx("tick", scanProgress / 100);
           }
@@ -2811,41 +2926,50 @@
             ? "Đang quét năng lượng 2027..."
             : scanProgress < 88
               ? "Đang kiểm tra nhân phẩm..."
-              : "Sắp mở khoá rồi...";
+              : scanTrollStage === 0
+                ? "Sắp mở khoá rồi..."
+                : scanTrollStage === 1
+                  ? "Thử quét lại lần 2..."
+                  : "Cố lên, lần cuối rồi...";
           updateScanUI(scanProgress);
           if (scanProgress >= 99.9) {
             triggerScanStuck();
             return;
           }
           scanRaf = requestAnimationFrame(stepScan);
-        } else if (scanProgress > 0) {
-          scanProgress = Math.max(0, scanProgress - 1.8);
+        } else if (scanProgress > (scanTrollStage === 0 ? 0 : TROLL_DROPS[scanTrollStage - 1].dropTo)) {
+          const floor = scanTrollStage === 0 ? 0 : TROLL_DROPS[scanTrollStage - 1].dropTo;
+          scanProgress = Math.max(floor, scanProgress - 1.6);
           updateScanUI(scanProgress);
-          if (scanProgress > 0) scanRaf = requestAnimationFrame(stepScan);
-          else scanLabel.textContent = "Sẵn sàng xác thực vận khí...";
+          if (scanProgress > floor) scanRaf = requestAnimationFrame(stepScan);
+          else scanLabel.textContent = "Chạm giữ lại đi nào...";
         }
       }
 
       function startHold(e) {
-        if (scanFrozen) return;
+        if (scanFrozen || scanRecovering) return;
         e.preventDefault();
         ensureAudio();
         scanHolding = true;
         scanBtn.classList.add("is-holding");
-        scanHint.textContent = "Giữ yên nhé... đang quét...";
+        scanHint.textContent = scanTrollStage === 0
+          ? "Giữ yên nhé... đang quét..."
+          : scanTrollStage === 1
+            ? "Lần 2 nè, giữ chắc tay nha!"
+            : "Lần cuối rồi, giữ nhẹ thôi!";
         cancelAnimationFrame(scanRaf);
         scanRaf = requestAnimationFrame(stepScan);
       }
 
       function endHold() {
-        if (scanFrozen || autoScanning) return;
+        if (scanFrozen || scanRecovering || autoScanning) return;
         if (!scanHolding) return;
         scanHolding = false;
         scanBtn.classList.remove("is-holding");
-        if (scanProgress < 35) {
+        const floor = scanTrollStage === 0 ? 0 : TROLL_DROPS[scanTrollStage - 1].dropTo;
+        if (scanProgress - floor < 22) {
           quickTaps++;
           if (quickTaps >= 2) {
-            // Accessibility fallback for impatient / tap-only users
             autoScanning = true;
             scanBtn.classList.add("is-holding");
             scanHint.textContent = "Thôi để hệ thống quét giùm luôn ✨";
@@ -2853,7 +2977,7 @@
             scanRaf = requestAnimationFrame(stepScan);
             return;
           }
-          scanHint.textContent = "Chạm giữ thêm chút nữa nha (tầm 1.5 giây)!";
+          scanHint.textContent = "Chạm giữ thêm chút nữa nha!";
         } else {
           scanHint.textContent = "Gần xong rồi, giữ lại chút nhé!";
         }
@@ -3017,89 +3141,152 @@
       });
 
       /* =====================================================================
-       * 11. SCREEN 3A — XÉ TÚI MÙ 2027 (BLIND BOX)
+       * 11. SCREEN 3A — XÉ TÚI MÙ 2027 (MAX 3 PICKS, THEN REVEAL MISSED 3)
        * ===================================================================== */
       function initBlindBox() {
+        const MAX_PICKS = 3;
         const grid = document.getElementById("pouchGrid");
         const revealCard = document.getElementById("revealCard");
         const revealTier = document.getElementById("revealTier");
         const revealOfficial = document.getElementById("revealOfficial");
+        const revealMissed = document.getElementById("revealMissed");
         const revealTitle = document.getElementById("revealTitle");
         const revealDesc = document.getElementById("revealDesc");
+        const btnRevealRest = document.getElementById("btnRevealRest");
         const btnNext = document.getElementById("btnToFinaleFromBox");
         const sub = document.getElementById("tuimuSub");
+        const counter = document.getElementById("tuimuCounter");
 
         grid.innerHTML = "";
         revealCard.classList.remove("show", "tier-SSR", "tier-SR", "tier-R");
+        btnRevealRest.classList.add("hidden");
         btnNext.classList.add("hidden");
-        sub.textContent = "Chạm vào túi bất kỳ để xé (túi đầu tiên là quà chính thức ghi vào hoá đơn!)";
+        sub.textContent = "Bạn chỉ được xé 3 túi — túi đầu tiên là quà chính thức ghi vào hoá đơn!";
+        counter.textContent = `Lượt mở: 0 / ${MAX_PICKS}`;
 
-        // Shuffle cards for this session, ensuring first pull feels generous
+        // Shuffle cards once for all 6 pouches
         const pool = MODE.boxes.slice().sort(() => Math.random() - 0.5);
-        const ssrIdx = pool.findIndex((c) => c.tier === "SSR");
+        // Make sure first pick has exciting odds without emptying the mystery
         let openedCount = 0;
+        let restRevealed = false;
+        let rippingAny = false;
+        const slots = [];
 
         for (let i = 0; i < 6; i++) {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "pouch";
           btn.innerHTML = `<span class="pouch-emoji">${APP.mode === "ny" ? "💌" : APP.mode === "mm" ? "💜" : "🧧"}</span><span class="pouch-label">Túi #${i + 1} · ???</span>`;
-          let assignedCard = null;
-          let busy = false;
+
+          const slot = { btn, card: null, opened: false, missed: false, isOfficial: false };
+          slots.push(slot);
 
           btn.addEventListener("click", () => {
             ensureAudio();
-            if (busy) return;
-            if (assignedCard) {
-              // Re-inspect an already opened card
-              showCard(assignedCard, btn.classList.contains("is-official"));
+            if (rippingAny) return;
+
+            // Already opened (or revealed as missed): allow inspecting its details
+            if (slot.opened || slot.missed) {
+              showCard(slot.card, slot.isOfficial, slot.missed);
               return;
             }
-            busy = true;
+
+            // Locked after 3 picks until user clicks "Xem 3 túi bị bỏ lỡ"
+            if (openedCount >= MAX_PICKS) {
+              sfx("error");
+              showToast("Hết 3 lượt rồi! Bấm \"Xem 3 túi bị bỏ lỡ\" bên dưới nhé 👀");
+              return;
+            }
+
+            rippingAny = true;
             btn.classList.add("is-ripping");
             sfx("rip");
 
             setTimeout(() => {
               btn.classList.remove("is-ripping");
-              // First pull: 65% chance SSR, 35% chance SR/R
-              if (openedCount === 0 && ssrIdx !== -1 && Math.random() < 0.65) {
-                const picked = pool.splice(pool.findIndex((c) => c.tier === "SSR"), 1)[0];
-                assignedCard = picked;
+              let picked;
+              if (openedCount === 0 && Math.random() < 0.65) {
+                const ssrPos = pool.findIndex((c) => c.tier === "SSR");
+                picked = ssrPos !== -1 ? pool.splice(ssrPos, 1)[0] : pool.shift();
               } else {
-                assignedCard = pool.shift() || MODE.boxes[i % MODE.boxes.length];
+                picked = pool.shift();
               }
+              slot.card = picked;
+              slot.opened = true;
               openedCount++;
-              const isOfficial = openedCount === 1;
-              if (isOfficial) {
-                officialPrize = `[${assignedCard.tier}] ${assignedCard.title}`;
+              slot.isOfficial = openedCount === 1;
+
+              if (slot.isOfficial) {
+                officialPrize = `[${picked.tier}] ${picked.title}`;
                 btn.classList.add("is-official");
-                sub.textContent = "Đã chốt quà chính thức! Xé thêm cho vui hoặc qua Hóa đơn nhé ✨";
-                btnNext.classList.remove("hidden");
               }
 
               btn.classList.add("is-opened");
-              btn.innerHTML = `<span class="pouch-emoji">${assignedCard.tier === "SSR" ? "🌟" : assignedCard.tier === "SR" ? "✨" : "🎁"}</span><span class="pouch-mini-title">${escapeHtml(assignedCard.title)}</span>`;
+              btn.innerHTML = `<span class="pouch-emoji">${picked.tier === "SSR" ? "🌟" : picked.tier === "SR" ? "✨" : "🎁"}</span><span class="pouch-mini-title">${escapeHtml(picked.title)}</span>`;
 
-              showCard(assignedCard, isOfficial);
+              counter.textContent = `Lượt mở: ${openedCount} / ${MAX_PICKS}`;
+              showCard(picked, slot.isOfficial, false);
               sfx("win");
-              if (assignedCard.tier === "SSR") {
+              if (picked.tier === "SSR") {
                 const r = btn.getBoundingClientRect();
                 burstConfetti(r.left + r.width / 2, r.top + r.height / 2, 34);
               }
-              busy = false;
+
+              if (openedCount < MAX_PICKS) {
+                const left = MAX_PICKS - openedCount;
+                sub.textContent = `Chạm mở thêm ${left} túi nữa nhé! (Chạm lại túi đã xé để xem thẻ)`;
+              } else {
+                // Lock the 3 remaining pouches & unlock reveal + finale buttons!
+                counter.textContent = `Đã hết lượt: ${MAX_PICKS} / ${MAX_PICKS}`;
+                sub.textContent = "Hết 3 lượt rồi! Muốn xem 3 túi còn lại bên trong có gì không? 👀";
+                slots.forEach((s) => {
+                  if (!s.opened) {
+                    s.btn.classList.add("is-locked");
+                    s.btn.innerHTML = `<span class="pouch-emoji">🔒</span><span class="pouch-label">Đã khoá</span>`;
+                  }
+                });
+                btnRevealRest.classList.remove("hidden");
+                btnNext.classList.remove("hidden");
+              }
+
+              rippingAny = false;
             }, 460);
           });
 
           grid.appendChild(btn);
         }
 
-        function showCard(card, isOfficial) {
+        function showCard(card, isOfficial, isMissed) {
           revealCard.className = `reveal-card show tier-${card.tier}`;
           revealTier.textContent = card.tier;
           revealOfficial.classList.toggle("hidden", !isOfficial);
+          revealMissed.classList.toggle("hidden", !isMissed);
           revealTitle.textContent = card.title;
           revealDesc.textContent = card.desc;
         }
+
+        btnRevealRest.onclick = () => {
+          if (restRevealed) return;
+          ensureAudio();
+          restRevealed = true;
+          let missedSSR = 0;
+          slots.forEach((s) => {
+            if (!s.opened) {
+              const card = pool.shift() || MODE.boxes[0];
+              s.card = card;
+              s.missed = true;
+              if (card.tier === "SSR") missedSSR++;
+              s.btn.classList.remove("is-locked");
+              s.btn.classList.add("is-missed");
+              s.btn.innerHTML = `<span class="pouch-emoji">${card.tier === "SSR" ? "😭" : "👀"}</span><span class="pouch-mini-title" style="opacity:0.9;">[${card.tier}] ${escapeHtml(card.title)}</span>`;
+            }
+          });
+          sfx(missedSSR > 0 ? "boing" : "win");
+          btnRevealRest.classList.add("hidden");
+          sub.textContent = missedSSR > 0
+            ? `Ôi tiếc quá, bạn bỏ lỡ mất ${missedSSR} thẻ SSR rồi! Chạm từng ô để xem nha 😂`
+            : "Đỉnh quá! Bạn hốt hết sạch thẻ SSR rồi đó ✨";
+        };
 
         btnNext.onclick = () => {
           ensureAudio();
@@ -3452,11 +3639,15 @@
         scanProgress = 0;
         scanHolding = false;
         scanFrozen = false;
+        scanTrollStage = 0;
+        scanRecovering = false;
         autoScanning = false;
         quickTaps = 0;
         lastTickPct = 0;
         officialPrize = "";
-        scanBtn.classList.remove("is-holding", "is-stuck");
+        scanBtn.classList.remove("is-holding", "is-stuck", "is-troll-fail");
+        scanBar.classList.remove("is-drop");
+        scanPct.classList.remove("is-warn");
         scanHint.textContent = "Chạm giữ 2 giây để mở khoá lộc 2027 ✨";
         scanLabel.textContent = "Sẵn sàng xác thực vận khí...";
         updateScanUI(0);
