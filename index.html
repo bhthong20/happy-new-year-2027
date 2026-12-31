@@ -129,10 +129,19 @@
       min-height: 100%;
       font-family: var(--font-sans);
       color: var(--text);
-      background: radial-gradient(circle at 20% 10%, var(--bg-3) 0%, var(--bg-2) 48%, var(--bg-1) 100%);
-      background-attachment: fixed;
+      background-color: var(--bg-1);
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
+    }
+
+    /* Dedicated fixed gradient layer prevents white cutoffs on scroll & iOS Safari */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at 20% 10%, var(--bg-3) 0%, var(--bg-2) 48%, var(--bg-1) 100%);
       transition: background 0.8s ease;
     }
 
@@ -160,7 +169,7 @@
       width: 100%;
       max-width: 460px;
       min-height: 100dvh;
-      padding: calc(64px + var(--safe-top)) calc(16px + var(--safe-right)) calc(26px + var(--safe-bottom)) calc(16px + var(--safe-left));
+      padding: calc(56px + var(--safe-top)) calc(16px + var(--safe-right)) calc(24px + var(--safe-bottom)) calc(16px + var(--safe-left));
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -315,21 +324,30 @@
     .velvet-card {
       background: linear-gradient(165deg, rgba(84, 14, 28, 0.92) 0%, rgba(34, 7, 13, 0.96) 100%);
       border: 1.5px solid rgba(245, 197, 99, 0.5);
-      padding: 28px 20px 24px;
+      padding: 36px 26px 36px;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), inset 0 0 60px rgba(245, 197, 99, 0.07);
+    }
+
+    @media (max-height: 760px) {
+      .velvet-card { padding: 38px 24px 38px; }
+      .velvet-year { font-size: 40px; margin-bottom: 8px; }
+      .scanner-btn { width: 92px; height: 92px; }
+      .scanner-wrap { margin: 2px 0 10px; gap: 6px; }
+      .recipient-box { padding: 8px 12px; margin-bottom: 10px; }
+      .velvet-divider { margin-bottom: 10px; }
     }
 
     .corner {
       position: absolute;
-      width: 34px;
-      height: 34px;
-      opacity: 0.65;
+      width: 24px;
+      height: 24px;
+      opacity: 0.68;
       pointer-events: none;
     }
-    .corner.tl { top: 10px; left: 10px; }
-    .corner.tr { top: 10px; right: 10px; transform: scaleX(-1); }
-    .corner.bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
-    .corner.br { bottom: 10px; right: 10px; transform: scale(-1); }
+    .corner.tl { top: 11px; left: 11px; }
+    .corner.tr { top: 11px; right: 11px; transform: scaleX(-1); }
+    .corner.bl { bottom: 11px; left: 11px; transform: scaleY(-1); }
+    .corner.br { bottom: 11px; right: 11px; transform: scale(-1); }
 
     .velvet-kicker {
       font-size: 11px;
@@ -521,8 +539,8 @@
 
     .error-alert {
       display: none;
-      margin-top: 16px;
-      padding: 14px;
+      margin-top: 14px;
+      padding: 13px 13px;
       border-radius: 16px;
       background: rgba(255, 82, 82, 0.16);
       border: 1px solid rgba(255, 120, 120, 0.5);
@@ -552,14 +570,14 @@
 
     #btnAfterError {
       font-size: 13.5px;
-      padding: 13px 14px;
+      padding: 13px 12px;
       white-space: nowrap;
     }
 
-    @media (max-width: 370px) {
+    @media (max-width: 375px) {
       #btnAfterError {
-        white-space: normal;
-        font-size: 13px;
+        font-size: 12px;
+        padding: 12px 8px;
       }
     }
 
@@ -570,6 +588,7 @@
       line-height: 1.3;
       margin: 12px 0 8px;
       color: #fff;
+      text-wrap: balance;
     }
 
     .meme-badge {
@@ -601,6 +620,7 @@
       font-weight: 600;
       color: #fffaf0;
       margin: 8px 0 12px;
+      text-wrap: balance;
     }
 
     .contract-react {
@@ -616,6 +636,7 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 20px;
+      text-wrap: balance;
     }
 
     .contract-actions {
@@ -651,6 +672,10 @@
     #btnNo.is-floating {
       position: fixed;
       margin: 0;
+      background: #23101a;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.52);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
 
     #btnNo.is-gone {
@@ -666,6 +691,10 @@
     }
 
     /* ================= SCREEN 3A: BLIND BOX (TÚI MÙ) ================= */
+    #screen-tuimu p {
+      text-wrap: balance;
+    }
+
     .pouch-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -818,6 +847,7 @@
       font-weight: 800;
       margin: 2px 0 6px;
       color: #fff;
+      text-wrap: balance;
     }
 
     .reveal-desc {
@@ -825,6 +855,7 @@
       line-height: 1.5;
       color: rgba(255, 250, 240, 0.9);
       margin: 0;
+      text-wrap: pretty;
     }
 
     /* ================= SCREEN 3B: RIGGED WHEEL ================= */
@@ -891,6 +922,7 @@
       font-size: 13px;
       color: rgba(255, 245, 220, 0.85);
       margin-bottom: 4px;
+      text-wrap: balance;
     }
 
     /* ================= SCREEN 4: FINALE + THERMAL RECEIPT ================= */
@@ -928,7 +960,7 @@
 
     /* Thermal printer slot */
     .printer-slot {
-      width: 92%;
+      width: 96%;
       height: 12px;
       margin: 0 auto -6px;
       border-radius: 999px;
@@ -940,8 +972,8 @@
     }
 
     .receipt-clip {
-      width: 88%;
-      margin: 0 auto 20px;
+      width: 92%;
+      margin: 0 auto 22px;
       position: relative;
       z-index: 3;
       padding-top: 2px;
@@ -951,7 +983,7 @@
       background: #faf5eb;
       color: #231f20;
       font-family: var(--font-mono);
-      padding: 24px 18px 26px;
+      padding: 22px 15px 24px;
       position: relative;
       box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
       background-image:
@@ -1016,12 +1048,16 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      font-size: 11.5px;
+      font-size: 11px;
       line-height: 1.45;
       padding: 4px 0;
       opacity: 0;
       transform: translateY(-6px);
       transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+
+    .receipt-row > span:first-child {
+      text-wrap: balance;
     }
 
     .receipt-row.visible {
@@ -1045,7 +1081,8 @@
 
     .receipt-row.is-prize .val {
       white-space: normal;
-      max-width: 56%;
+      max-width: 62%;
+      text-wrap: balance;
       color: #9f1239;
     }
 
@@ -1055,25 +1092,32 @@
       padding-top: 10px;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      font-size: 12.5px;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
       font-weight: 700;
       opacity: 0;
       transition: opacity 0.4s ease;
+    }
+
+    .receipt-total > span:first-child {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .receipt-total.visible { opacity: 1; }
     .receipt-total .total-val {
       text-align: right;
       color: #b91c1c;
-      font-size: 13px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      text-wrap: balance;
     }
 
     .receipt-stamp-wrap {
       display: flex;
       justify-content: flex-end;
-      margin: 10px 2px 4px;
+      margin: 14px 2px 6px;
     }
 
     .receipt-stamp {
@@ -1135,17 +1179,17 @@
       color: #fff9f0;
       margin: 0;
       white-space: pre-line;
+      text-wrap: pretty;
     }
 
     .finale-actions {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 10px;
       width: 100%;
-      justify-content: center;
     }
 
-    .finale-actions .btn { flex: 1 1 140px; }
+    .finale-actions .btn { width: 100%; white-space: nowrap; }
 
     .mini-footer {
       margin-top: 18px;
@@ -1217,6 +1261,14 @@
       color: #fff;
       font-size: 16px;
       cursor: pointer;
+    }
+
+    .modal-card h3 {
+      text-wrap: balance;
+    }
+
+    .modal-card p {
+      text-wrap: balance;
     }
 
     .qr-frame {
@@ -1517,7 +1569,7 @@
           <p id="revealDesc" class="reveal-desc"></p>
         </div>
 
-        <button id="btnToFinaleFromBox" class="btn btn-primary btn-block hidden" type="button">Xem Hóa Đơn Tổng Kết 2026 →</button>
+        <button id="btnToFinaleFromBox" class="btn btn-primary btn-block hidden" type="button">Xem Hóa Đơn 2026 →</button>
       </div>
     </section>
 
@@ -1551,7 +1603,7 @@
         <article class="receipt" aria-label="Hóa đơn tổng kết năm 2026">
           <div class="receipt-head">
             <div class="receipt-shop">HÓA ĐƠN NĂM 2026</div>
-            <div class="receipt-sub">Tiệm Tết 2027 · Số Đặc Biệt · Xuất Bill Lúc 00:00</div>
+            <div class="receipt-sub">Tiệm Tết 2027 · Số Đặc Biệt</div>
           </div>
 
           <div class="receipt-meta" id="receiptMeta"></div>
@@ -1578,8 +1630,8 @@
       </div>
 
       <div class="finale-actions">
-        <button id="btnQr" class="btn btn-primary" type="button">🎁 Quét QR nhận lì xì bí mật</button>
-        <button id="btnReplay" class="btn btn-ghost" type="button">🔁 Xem lại</button>
+        <button id="btnQr" class="btn btn-primary" type="button">🎁 Mở QR lì xì bí mật</button>
+        <button id="btnReplay" class="btn btn-ghost" type="button">🔁 Xem lại từ đầu</button>
       </div>
 
       <div class="mini-footer">
@@ -1593,7 +1645,7 @@
         <div class="builder-header">
           <span class="pill">🛠 Công cụ ẩn</span>
           <h2 class="stage-title" style="margin-bottom:4px;">Tạo Link Chúc Tết 2027</h2>
-          <p style="font-size:13px;color:var(--muted);margin:0;">Điền xong bấm Copy link gửi Zalo / Messenger là xong!</p>
+          <p style="font-size:13px;color:var(--muted);margin:0;">Điền xong bấm Copy gửi Zalo / Messenger!</p>
         </div>
 
         <div class="field">
@@ -2741,6 +2793,7 @@
           errorText.textContent = MODE.errorText;
           btnAfterError.textContent = MODE.errorBtn;
           errorAlert.classList.add("show");
+          try { errorAlert.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
         }, 380);
       }
 
@@ -2883,26 +2936,54 @@
           return;
         }
 
-        // Move inside safe viewport bounds, avoiding the Yes button & mute toggle
+        // Move inside safe viewport bounds, avoiding card text, pills, Yes button & mute toggle
         const rectNo = btnNo.getBoundingClientRect();
-        const rectYes = btnYes.getBoundingClientRect();
+        const obstacles = [
+          btnYes,
+          audioToggle,
+          document.querySelector("#screen-contract .pill"),
+          contractMeme,
+          contractQuestion,
+          contractReact,
+          dodgeCounter
+        ].filter(Boolean).map((el) => el.getBoundingClientRect());
+
         const pad = 16;
-        const topSafe = 72;
-        const bottomSafe = 28;
+        const topSafe = 14;
+        const bottomSafe = 20;
         const maxX = Math.max(pad, window.innerWidth - rectNo.width - pad);
         const maxY = Math.max(topSafe, window.innerHeight - rectNo.height - bottomSafe);
 
-        let x = pad, y = topSafe;
-        for (let attempt = 0; attempt < 25; attempt++) {
-          const cx = pad + Math.random() * (maxX - pad);
-          const cy = topSafe + Math.random() * (maxY - topSafe);
-          const candidate = { left: cx, top: cy, right: cx + rectNo.width, bottom: cy + rectNo.height };
+        let x = pad, y = maxY;
+        let placed = false;
+        // Prefer clean empty margins (top strip or bottom strip outside card) first
+        const cardRect = document.querySelector("#screen-contract .card").getBoundingClientRect();
+        const bands = [];
+        if (cardRect.top - rectNo.height - 20 > topSafe) {
+          bands.push({ yMin: topSafe, yMax: cardRect.top - rectNo.height - 12 });
+        }
+        if (cardRect.bottom + 12 < maxY) {
+          bands.push({ yMin: cardRect.bottom + 12, yMax: maxY });
+        }
+
+        for (let attempt = 0; attempt < 40; attempt++) {
+          const useBand = bands.length && attempt < 28;
+          const b = useBand ? bands[attempt % bands.length] : { yMin: topSafe, yMax: maxY };
+          const cx = pad + Math.random() * Math.max(1, maxX - pad);
+          const cy = b.yMin + Math.random() * Math.max(1, b.yMax - b.yMin);
+          const cand = { left: cx, top: cy, right: cx + rectNo.width, bottom: cy + rectNo.height };
           const distFromPrev = Math.hypot(cx - rectNo.left, cy - rectNo.top);
-          if (!rectsOverlap(candidate, rectYes, 18) && (distFromPrev > 70 || attempt > 15)) {
+          const hits = obstacles.some((ob) => rectsOverlap(cand, ob, 10));
+          if (!hits && (distFromPrev > 70 || attempt > 22)) {
             x = cx;
             y = cy;
+            placed = true;
             break;
           }
+        }
+        if (!placed) {
+          x = Math.max(pad, (window.innerWidth - rectNo.width) / 2);
+          y = maxY;
         }
 
         // Move directly under body so ancestor transforms/overflow never clip position:fixed
@@ -2992,7 +3073,7 @@
               if (isOfficial) {
                 officialPrize = `[${assignedCard.tier}] ${assignedCard.title}`;
                 btn.classList.add("is-official");
-                sub.textContent = "Đã chốt quà chính thức! Có thể xé thêm cho vui hoặc qua Hóa đơn nhé ✨";
+                sub.textContent = "Đã chốt quà chính thức! Xé thêm cho vui hoặc qua Hóa đơn nhé ✨";
                 btnNext.classList.remove("hidden");
               }
 
@@ -3089,12 +3170,12 @@
           wctx.textAlign = "right";
           wctx.textBaseline = "middle";
           wctx.fillStyle = "#fffaf0";
-          wctx.font = "700 12.5px 'Be Vietnam Pro', sans-serif";
+          wctx.font = "700 11.8px 'Be Vietnam Pro', sans-serif";
           const lines = slices[i].label.split("\n");
-          const lh = 15;
+          const lh = 14;
           lines.forEach((line, li) => {
             const yOff = (li - (lines.length - 1) / 2) * lh;
-            wctx.fillText(line, r - 14, yOff);
+            wctx.fillText(line, r - 12, yOff);
           });
           wctx.restore();
         }
@@ -3195,7 +3276,7 @@
                 <span class="tier-badge" style="background:linear-gradient(90deg,#fde047,#fb923c);color:#3b0f00;">SSR · ĐẶC BIỆT</span>
                 <h3 style="margin:6px 0 8px;color:#ffe29a;font-size:21px;">${escapeHtml(MODE.wheel.spin2Title)}</h3>
                 <p style="font-size:14.5px;line-height:1.55;margin:0 0 18px;color:#fff6e8;">${MODE.wheel.spin2Msg}</p>
-                <button id="mToFinaleBtn" class="btn btn-primary btn-block" type="button">Xem Hóa Đơn Tổng Kết 2026 →</button>
+                <button id="mToFinaleBtn" class="btn btn-primary btn-block" type="button">Xem Hóa Đơn 2026 →</button>
               `, { closeable: false });
               document.getElementById("mToFinaleBtn").onclick = () => {
                 closeModal();
@@ -3268,7 +3349,8 @@
         document.getElementById("receiptCodeTxt").textContent = code;
         buildBarcodeSvg(code);
 
-        document.getElementById("finaleWish").textContent = APP.wish || MODE.wish;
+        const wishRaw = (APP.wish || MODE.wish).replace(/Happy New Year!/g, "Happy\u00A0New\u00A0Year!");
+        document.getElementById("finaleWish").textContent = wishRaw;
 
         // Print animation line-by-line
         els.forEach((el, idx) => {
@@ -3288,7 +3370,7 @@
           btnQr.classList.add("hidden");
         } else {
           btnQr.classList.remove("hidden");
-          btnQr.textContent = APP.qrMode === "real" ? "💸 Mở QR lì xì" : "🎁 Quét QR nhận lì xì bí mật";
+          btnQr.textContent = APP.qrMode === "real" ? "💸 Mở QR lì xì" : "🎁 Mở QR lì xì bí mật";
           btnQr.onclick = openQrModal;
         }
       }
