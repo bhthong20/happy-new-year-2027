@@ -681,8 +681,78 @@
 
     #btnNo.is-gone {
       opacity: 0;
-      transform: scale(0.2) rotate(120deg);
+      transform: scale(0.2) rotate(360deg);
       pointer-events: none;
+    }
+
+    #btnNo.is-broken {
+      border-style: dashed;
+      border-color: #fca5a5;
+      color: #fecaca;
+    }
+
+    .troll-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(245, 197, 99, 0.45);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 12px 0 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #fff6e6;
+      cursor: pointer;
+    }
+
+    .troll-check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      accent-color: #f5c563;
+    }
+
+    .troll-check.is-highlight {
+      border-color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.16);
+      animation: shake 0.42s ease;
+    }
+
+    .reason-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .reason-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff8ee;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .reason-btn:hover,
+    .reason-btn:active {
+      transform: scale(0.98);
+      background: rgba(245, 197, 99, 0.22);
+      border-color: #f5c563;
+      color: #ffe89e;
+    }
+
+    .modal-card.is-shaking {
+      animation: shake 0.42s ease;
     }
 
     .dodge-counter {
@@ -1851,7 +1921,16 @@
           stamp: "CHỐT KÈO 2027",
           wish: "Đùa thế thôi chứ cảm ơn mày vì năm 2026 luôn có mặt lúc tao vui lẫn lúc bí. Chúc mày năm 2027 thật nhiều sức khỏe, tiền đầy túi, công việc hanh thông, bớt áp lực và sớm chốt được mọi mục tiêu đang ấp ủ. Happy New Year!",
           qrTroll: "Ê tưởng ăn được tiền của tao dễ thế à? Lì xì tinh thần 999.999.999đ đã chuyển vào tâm trí mày rồi nhé. Rút ví mời tao cafe trước đi!",
-          fireworkKind: "classic"
+          fireworkKind: "classic",
+          confirmCheck: "Tôi tự nguyện từ bỏ quyền đòi lì xì năm 2027",
+          confirmDenyToast: "Tao không duyệt đơn này đâu, bấm lại đi! 😂",
+          apologyTitle: "Phát hiện ý định bùng kèo!",
+          reasons: [
+            "Tại tay tao trượt thôi 😅",
+            "Tại nút Không chạy nhanh quá",
+            "Hứa rồi, 2027 hết bùng kèo 🤝"
+          ],
+          goodKidToast: "Ủa nay ngoan đột xuất thế mày! Thưởng ngay ✨"
         },
 
         em: {
@@ -1905,7 +1984,16 @@
           stamp: "DUYỆT NGOAN 2027",
           wish: "Tết nào anh cũng hay trêu, nhưng thật ra anh luôn thương và tự hào về em lắm. Chúc em năm 2027 thật nhiều sức khỏe, luôn vui vẻ, học hành/công việc hanh thông và bớt áp lực. Có chuyện gì khó cứ ới anh nhé! Happy New Year!",
           qrTroll: "Bắt quả tang nhanh tay nhận lì xì nha! Chụp màn hình thẻ Túi Mù / Hóa Đơn gửi anh để anh duyệt thưởng Tết sau nha!",
-          fireworkKind: "classic"
+          fireworkKind: "classic",
+          confirmCheck: "Em cam kết tự giác rửa bát suốt tuần đầu năm",
+          confirmDenyToast: "Anh không duyệt đơn bướng bỉnh này nha! 😂",
+          apologyTitle: "Bắt quả tang định cãi anh!",
+          reasons: [
+            "Dạ tay em lỡ trượt thôi 🥺",
+            "Anh ơi tha cho em lần này",
+            "Em hứa 2027 ngoan nhất nhà 🫡"
+          ],
+          goodKidToast: "Đấy, ngoan thế có phải thương không! ✨"
         },
 
         ny: {
@@ -1959,7 +2047,16 @@
           stamp: "MÃI YÊU 2027",
           wish: "Cảm ơn em đã đồng hành cùng anh suốt năm 2026 với đủ mọi vui buồn. Chúc năm 2027 của em luôn bình an, khỏe mạnh, rạng rỡ và ít áp lực hơn. Anh mong hai đứa sẽ còn nhiều cái Tết vui vẻ bên nhau như thế này nữa. Yêu em! Happy New Year!",
           qrTroll: "Mã QR này không chuyển tiền đâu — nó chỉ xác nhận em vừa nhận trọn trái tim anh năm 2027 (kèm 1 cái hẹn đi ăn ngon do em chọn)!",
-          fireworkKind: "hearts"
+          fireworkKind: "hearts",
+          confirmCheck: "Em chấp nhận bị anh hôn bù 100 cái vì bấm nhầm",
+          confirmDenyToast: "Hệ thống trái tim từ chối đơn này nha em! ❤️",
+          apologyTitle: "Ơ kìa, nãy em bấm Không à?",
+          reasons: [
+            "Tại ngón tay em bị trượt ❤️",
+            "Em chỉ thử xem nút có chạy không thôi",
+            "Hết trêu rồi, thương anh nhất 🥺"
+          ],
+          goodKidToast: "Ngoan xỉu luôn, anh thương nhất! ❤️"
         },
 
         mm: {
@@ -2013,7 +2110,16 @@
           stamp: "ĐANG CẬP NHẬT",
           wish: "Năm 2026 có một điều rất vui là gặp và nói chuyện với em nhiều hơn anh nghĩ. Chúc em năm 2027 luôn khỏe mạnh, bình an, vui vẻ và mọi điều mong ước đều thuận lợi. Nếu rảnh thì đầu năm cho anh xin một buổi cafe… còn chuyện nâng cấp mối quan hệ thì để em từ từ suy nghĩ nhé! Happy New Year!",
           qrTroll: "Lì xì không chuyển vào tài khoản đâu — chuyển thẳng vào lịch hẹn đầu năm nha. Rảnh hôm nào thì nhắn anh một câu \"duyệt\", để anh lên lịch liền!",
-          fireworkKind: "sparkles"
+          fireworkKind: "sparkles",
+          confirmCheck: "Em xác nhận muốn giữ trạng thái mập mờ mãi mãi",
+          confirmDenyToast: "Vũ trụ không duyệt lựa chọn này đâu em! 😉",
+          apologyTitle: "Ghi nhận tín hiệu hơi ngại!",
+          reasons: [
+            "Em lỡ tay bấm nhầm thôi 😅",
+            "Thử bấm cho vui xem sao á",
+            "Thôi nâng cấp thử xem thế nào 😉"
+          ],
+          goodKidToast: "Uầy, mạnh dạn thế là anh vui lắm đấy! ✨"
         }
       };
 
@@ -3016,9 +3122,10 @@
         btnYes.style.transform = "scale(1)";
         btnYes.classList.remove("is-hero");
         btnNo.textContent = MODE.noText;
-        btnNo.classList.remove("is-floating", "is-gone");
+        btnNo.classList.remove("is-floating", "is-gone", "is-broken");
         btnNo.style.left = "";
         btnNo.style.top = "";
+        btnNo.style.transform = "";
         dodgeCounter.textContent = "";
       }
 
@@ -3031,36 +3138,14 @@
         );
       }
 
-      let lastDodgeAt = 0;
-      function dodgeNo(e) {
-        if (dodgeCount >= 6) return;
-        const now = Date.now();
-        if (now - lastDodgeAt < 180) return;
-        lastDodgeAt = now;
-        if (e) e.preventDefault();
-        ensureAudio();
-
-        const msg = MODE.dodges[dodgeCount];
-        dodgeCount++;
-        sfx("boing");
-
-        contractReact.textContent = msg;
-        contractMeme.textContent = MODE.dodgeEmojis[Math.min(dodgeCount, MODE.dodgeEmojis.length - 1)];
-        contractMeme.classList.remove("pop");
-        void contractMeme.offsetWidth;
-        contractMeme.classList.add("pop");
-
-        const scale = 1 + Math.min(dodgeCount, 6) * 0.05;
-        btnYes.style.transform = `scale(${scale.toFixed(2)})`;
-        dodgeCounter.textContent = dodgeCount < 6 ? `Đã bấm hụt: ${dodgeCount} / 6` : "Nút \"Không\" đã đầu hàng ✨";
-
-        if (dodgeCount >= 6) {
-          btnNo.classList.add("is-gone");
-          btnYes.classList.add("is-hero");
-          return;
+      function placeNoSafely(scaleVal = 1, rotDeg = 0) {
+        // Move directly under body so ancestor transforms/overflow never clip position:fixed
+        if (btnNo.parentNode !== document.body) {
+          document.body.appendChild(btnNo);
         }
+        btnNo.classList.add("is-floating");
+        btnNo.style.transform = `scale(${scaleVal}) rotate(${rotDeg}deg)`;
 
-        // Move inside safe viewport bounds, avoiding card text, pills, Yes button & mute toggle
         const rectNo = btnNo.getBoundingClientRect();
         const obstacles = [
           btnYes,
@@ -3074,13 +3159,12 @@
 
         const pad = 16;
         const topSafe = 14;
-        const bottomSafe = 20;
+        const bottomSafe = 92;
         const maxX = Math.max(pad, window.innerWidth - rectNo.width - pad);
         const maxY = Math.max(topSafe, window.innerHeight - rectNo.height - bottomSafe);
 
         let x = pad, y = maxY;
         let placed = false;
-        // Prefer clean empty margins (top strip or bottom strip outside card) first
         const cardRect = document.querySelector("#screen-contract .card").getBoundingClientRect();
         const bands = [];
         if (cardRect.top - rectNo.height - 20 > topSafe) {
@@ -3109,14 +3193,148 @@
           x = Math.max(pad, (window.innerWidth - rectNo.width) / 2);
           y = maxY;
         }
-
-        // Move directly under body so ancestor transforms/overflow never clip position:fixed
-        if (btnNo.parentNode !== document.body) {
-          document.body.appendChild(btnNo);
-        }
-        btnNo.classList.add("is-floating");
         btnNo.style.left = `${Math.round(x)}px`;
         btnNo.style.top = `${Math.round(y)}px`;
+      }
+
+      function proceedToStage3() {
+        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.48, 56);
+        sfx("win");
+        setTimeout(() => {
+          if (APP.game === "vongquay") {
+            initWheel();
+            showScreen("screen-vongquay", "play");
+          } else {
+            initBlindBox();
+            showScreen("screen-tuimu", "play");
+          }
+        }, 280);
+      }
+
+      function openFakeConfirmModal() {
+        sfx("error");
+        openModal(`
+          <div style="font-size:40px;margin-bottom:4px;">🧐</div>
+          <h3 style="margin:0 0 6px;color:#fde047;font-size:19px;">Xác nhận lần cuối nhé?</h3>
+          <p style="font-size:13.5px;line-height:1.5;margin:0;color:rgba(255,245,225,0.88);">Để tiếp tục giữ nút <strong>"${escapeHtml(MODE.noText)}"</strong>, vui lòng đánh dấu điều khoản bên dưới:</p>
+          <label class="troll-check" id="trollCheckWrap">
+            <input type="checkbox" id="trollCheckBox" />
+            <span>${escapeHtml(MODE.confirmCheck)}</span>
+          </label>
+          <button id="mSwitchYes" class="btn btn-primary btn-block" type="button">Thôi đổi ý, bấm Đồng ý ✨</button>
+          <button id="mForceNo" class="btn btn-ghost btn-block" style="margin-top:8px;font-size:13px;" type="button">Vẫn giữ "${escapeHtml(MODE.noText)}"</button>
+        `, { closeable: false });
+
+        const modalCardEl = modalBackdrop.querySelector(".modal-card");
+        const checkWrap = document.getElementById("trollCheckWrap");
+        const checkBox = document.getElementById("trollCheckBox");
+
+        document.getElementById("mSwitchYes").onclick = () => {
+          closeModal();
+          setTimeout(openApologyModal, 180);
+        };
+
+        document.getElementById("mForceNo").onclick = () => {
+          if (!checkBox.checked) {
+            sfx("error");
+            checkWrap.classList.remove("is-highlight");
+            void checkWrap.offsetWidth;
+            checkWrap.classList.add("is-highlight");
+            modalCardEl.classList.remove("is-shaking");
+            void modalCardEl.offsetWidth;
+            modalCardEl.classList.add("is-shaking");
+            showToast("Phải tick điều khoản mới bấm được nha 😂");
+            return;
+          }
+          // Even after checking it, deny the form hilariously!
+          closeModal();
+          sfx("boing");
+          showToast(MODE.confirmDenyToast);
+          btnNo.textContent = "Đang sửa lỗi...";
+          btnNo.classList.add("is-broken");
+          placeNoSafely(0.84, 7);
+        };
+      }
+
+      function openApologyModal() {
+        sfx("boing");
+        const reasonsHtml = MODE.reasons.map((r, i) => `<button type="button" class="reason-btn" data-idx="${i}">${escapeHtml(r)}</button>`).join("");
+        openModal(`
+          <div style="font-size:40px;margin-bottom:4px;">🤭</div>
+          <h3 style="margin:0 0 6px;color:#ffe29a;font-size:19px;">${escapeHtml(MODE.apologyTitle)}</h3>
+          <p style="font-size:13.5px;line-height:1.5;margin:0;color:rgba(255,245,225,0.88);">Hệ thống ghi nhận có cố bấm "Không" <strong>${dodgeCount} lần</strong>! Chọn 1 lý do để mở khoá quà 2027:</p>
+          <div class="reason-list">${reasonsHtml}</div>
+        `, { closeable: false });
+
+        modalContent.querySelectorAll(".reason-btn").forEach((btn) => {
+          btn.onclick = () => {
+            closeModal();
+            showToast("Duyệt! Vào nhận quà thôi 🎉");
+            proceedToStage3();
+          };
+        });
+      }
+
+      let lastDodgeAt = 0;
+      function dodgeNo(e) {
+        if (dodgeCount >= 6) return;
+        const now = Date.now();
+        if (now - lastDodgeAt < 180) return;
+        lastDodgeAt = now;
+        if (e) e.preventDefault();
+        ensureAudio();
+
+        const msg = MODE.dodges[dodgeCount];
+        dodgeCount++;
+
+        contractReact.textContent = msg;
+        contractMeme.textContent = MODE.dodgeEmojis[Math.min(dodgeCount, MODE.dodgeEmojis.length - 1)];
+        contractMeme.classList.remove("pop");
+        void contractMeme.offsetWidth;
+        contractMeme.classList.add("pop");
+
+        const scale = 1 + Math.min(dodgeCount, 6) * 0.05;
+        btnYes.style.transform = `scale(${scale.toFixed(2)})`;
+        dodgeCounter.textContent = dodgeCount < 6 ? `Đã bấm hụt: ${dodgeCount} / 6` : "Nút \"Không\" đã đầu hàng ✨";
+
+        // Beat 6: Spin out & surrender!
+        if (dodgeCount >= 6) {
+          sfx("error");
+          btnNo.classList.add("is-gone");
+          btnYes.classList.add("is-hero");
+          dodgeCounter.textContent = "Hết đường lui rồi — bấm nút sáng kia đi! ✨";
+          return;
+        }
+
+        // Beat 4: Fake confirmation modal with un-approvable checkbox!
+        if (dodgeCount === 4) {
+          openFakeConfirmModal();
+          return;
+        }
+
+        // Beat 5: Broken glitch button shaking card
+        if (dodgeCount === 5) {
+          sfx("error");
+          const card = document.querySelector("#screen-contract .card");
+          card.classList.remove("is-shaking");
+          void card.offsetWidth;
+          card.classList.add("is-shaking");
+          btnNo.textContent = "Gần Đồng ý rồi...";
+          btnNo.classList.add("is-broken");
+          placeNoSafely(0.8, -8);
+          return;
+        }
+
+        // Beat 3: Shrink + tilt!
+        sfx("boing");
+        if (dodgeCount === 3) {
+          placeNoSafely(0.86, -6);
+          showToast("Ơ kìa, nút Không bị teo nhỏ rồi! 😅");
+          return;
+        }
+
+        // Beats 1-2: Classic runaway jump
+        placeNoSafely(1, 0);
       }
 
       btnNo.addEventListener("pointerdown", dodgeNo);
@@ -3127,17 +3345,12 @@
 
       btnYes.addEventListener("click", () => {
         ensureAudio();
-        sfx("win");
-        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.48, 52);
-        setTimeout(() => {
-          if (APP.game === "vongquay") {
-            initWheel();
-            showScreen("screen-vongquay", "play");
-          } else {
-            initBlindBox();
-            showScreen("screen-tuimu", "play");
-          }
-        }, 280);
+        if (dodgeCount === 0) {
+          showToast(MODE.goodKidToast);
+          proceedToStage3();
+        } else {
+          openApologyModal();
+        }
       });
 
       /* =====================================================================
