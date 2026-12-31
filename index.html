@@ -330,11 +330,20 @@
 
     @media (max-height: 760px) {
       .velvet-card { padding: 38px 24px 38px; }
-      .velvet-year { font-size: 40px; margin-bottom: 8px; }
-      .scanner-btn { width: 92px; height: 92px; }
-      .scanner-wrap { margin: 2px 0 10px; gap: 6px; }
-      .recipient-box { padding: 8px 12px; margin-bottom: 10px; }
-      .velvet-divider { margin-bottom: 10px; }
+      .velvet-year { font-size: 38px; margin-bottom: 6px; }
+      .countdown-pill { font-size: 10.5px; padding: 3px 10px; margin-bottom: 6px; }
+      .scanner-btn { width: 88px; height: 88px; }
+      .scanner-wrap { margin: 2px 0 8px; gap: 6px; }
+      .recipient-box { padding: 7px 12px; margin-bottom: 8px; }
+      .velvet-divider { margin-bottom: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     .corner {
@@ -355,7 +364,35 @@
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: rgba(245, 197, 99, 0.85);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 12px;
+      margin: 0 auto 10px;
+      border-radius: 999px;
+      background: rgba(245, 197, 99, 0.12);
+      border: 1px solid rgba(245, 197, 99, 0.36);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #ffe8a3;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 197, 99, 0.42), 0 0 32px rgba(245, 197, 99, 0.22); }
+      50% { box-shadow: 0 0 0 12px rgba(245, 197, 99, 0), 0 0 40px rgba(245, 197, 99, 0.36); }
+    }
+
+    .scanner-btn:not(.is-holding):not(.is-stuck):not(.is-troll-fail) {
+      animation: ringPulse 2.1s ease-in-out infinite;
     }
 
     .velvet-title {
@@ -1619,6 +1656,7 @@
         </svg>
 
         <div class="velvet-kicker">✦ Thiệp Điện Tử Cao Cấp ✦</div>
+        <div id="countdownPill" class="countdown-pill" aria-live="off">⏳ Đang tính giờ sang 2027...</div>
         <h1 class="velvet-title">Chúc Mừng<br />Năm Mới</h1>
         <div class="velvet-year">2027</div>
         <div class="velvet-divider">❖</div>
@@ -1766,6 +1804,7 @@
 
       <div class="finale-actions">
         <button id="btnQr" class="btn btn-primary" type="button">🎁 Mở QR lì xì bí mật</button>
+        <button id="btnSaveCard" class="btn btn-ghost" type="button">📸 Lưu ảnh hóa đơn</button>
         <button id="btnReplay" class="btn btn-ghost" type="button">🔁 Xem lại từ đầu</button>
       </div>
 
@@ -2295,7 +2334,7 @@
       const fxCanvas = document.getElementById("fxCanvas");
       const fctx = fxCanvas.getContext("2d");
       let fwW = 0, fwH = 0, fxMode = "embers";
-      let embers = [], particles = [], floaters = [], fwTimer = null;
+      let embers = [], particles = [], rockets = [], floaters = [], fwTimer = null;
 
       function resizeFx() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2382,15 +2421,27 @@
         if (playSound) sfx("pop");
       }
 
+      function launchRocket(tx, ty) {
+        const cols = PALETTES[MODE.fireworkKind] || PALETTES.classic;
+        rockets.push({
+          x: tx + (Math.random() - 0.5) * 60,
+          y: fwH + 10,
+          tx, ty,
+          vy: -(9.5 + Math.random() * 2.5),
+          color: cols[Math.floor(Math.random() * cols.length)],
+          trail: []
+        });
+      }
+
       function startFireworks() {
         fxMode = "fireworks";
         if (fwTimer) return;
         launchFirework(fwW * 0.28, fwH * 0.24, false);
-        setTimeout(() => launchFirework(fwW * 0.72, fwH * 0.2, false), 320);
-        setTimeout(() => launchFirework(fwW * 0.5, fwH * 0.16, false), 650);
+        setTimeout(() => launchRocket(fwW * 0.72, fwH * 0.2), 260);
+        setTimeout(() => launchRocket(fwW * 0.5, fwH * 0.16), 620);
         fwTimer = setInterval(() => {
           if (document.hidden || fxMode !== "fireworks") return;
-          launchFirework(fwW * (0.15 + Math.random() * 0.7), fwH * (0.12 + Math.random() * 0.34), Math.random() < 0.45);
+          launchRocket(fwW * (0.16 + Math.random() * 0.68), fwH * (0.12 + Math.random() * 0.3));
           if ((MODE.fireworkKind === "hearts" || MODE.fireworkKind === "sparkles") && floaters.length < 18) {
             floaters.push({
               x: Math.random() * fwW,
@@ -2433,6 +2484,30 @@
           fctx.fillText(fl.glyph, fl.x, fl.y);
           fctx.restore();
           if (fl.y < -30) floaters.splice(i, 1);
+        }
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const rk = rockets[i];
+          rk.trail.push({ x: rk.x, y: rk.y });
+          if (rk.trail.length > 7) rk.trail.shift();
+          rk.x += (rk.tx - rk.x) * 0.06;
+          rk.y += rk.vy;
+          rk.vy *= 0.985;
+          for (let t = 0; t < rk.trail.length; t++) {
+            const pt = rk.trail[t];
+            fctx.fillStyle = `rgba(255, 232, 160, ${(t + 1) / rk.trail.length * 0.5})`;
+            fctx.beginPath();
+            fctx.arc(pt.x, pt.y, 1.8, 0, Math.PI * 2);
+            fctx.fill();
+          }
+          fctx.fillStyle = rk.color;
+          fctx.beginPath();
+          fctx.arc(rk.x, rk.y, 2.8, 0, Math.PI * 2);
+          fctx.fill();
+          if (rk.y <= rk.ty || rk.vy > -1.5) {
+            launchFirework(rk.x, rk.y, Math.random() < 0.4);
+            rockets.splice(i, 1);
+          }
         }
 
         for (let i = particles.length - 1; i >= 0; i--) {
@@ -2752,6 +2827,7 @@
         if (stageName) document.body.dataset.stage = stageName;
         // Restore runaway button back into its container when leaving contract
         const btnNo = document.getElementById("btnNo");
+      btnNo.style.touchAction = "none";
         const actions = document.querySelector(".contract-actions");
         if (id !== "screen-contract" && btnNo && actions) {
           if (btnNo.parentNode !== actions) actions.appendChild(btnNo);
@@ -2885,27 +2961,45 @@
         document.body.dataset.stage = "finale";
         startFireworks();
         showScreen("screen-finale", "finale");
+        document.querySelector(".finale-kicker").textContent = "✦ Bắt Quả Tang Rồi Nha ✦";
+        document.querySelector(".finale-title").textContent = "Dính Bẫy Lì Xì 2027!";
         document.getElementById("finaleWish").textContent = MODE.qrTroll;
         document.getElementById("receiptMeta").innerHTML = `<div>Loại: <strong>Lì xì bí mật</strong></div><div>Chế độ: ${escapeHtml(MODE.label)}</div>`;
         document.getElementById("receiptLines").innerHTML = `<div class="receipt-row visible"><span>Trạng thái quét QR</span><span class="val">Dính bẫy 😄</span></div>`;
         document.getElementById("receiptTotal").classList.add("visible");
         document.getElementById("receiptTotalVal").textContent = "999.999.999đ (tinh thần)";
+        document.getElementById("receiptStamp").textContent = "DÍNH BẪY 2027";
         document.getElementById("receiptStamp").classList.add("stamped");
         document.getElementById("receiptBarcode").classList.remove("visible");
         document.getElementById("btnQr").classList.add("hidden");
-        /* =====================================================================
-       * 14. TEST / EXPORT SAFE HELPERS FOR CONFETTI & QR ON DIRECT VIEW
-       * ===================================================================== */
-      if (btnNo) {
-        btnNo.style.touchAction = "none";
-      }
-
-      document.getElementById("btnReplay").addEventListener("click", () => {
+        document.getElementById("btnSaveCard").classList.add("hidden");
+        document.getElementById("btnReplay").addEventListener("click", () => {
           const p = new URLSearchParams({ mode: APP.mode });
           window.location.href = `${window.location.pathname}?${p.toString()}`;
         });
         return;
       }
+
+      /* Live countdown to New Year 2027 */
+      const countdownPill = document.getElementById("countdownPill");
+      function tickCountdown() {
+        const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          countdownPill.textContent = "✨ Đã sang năm mới 2027! ✨";
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        const d = Math.floor(totalSec / 86400);
+        const h = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        countdownPill.textContent = d > 0
+          ? `⏳ Còn ${d} ngày ${h}:${m}:${s} nữa sang 2027`
+          : `⏳ Còn ${h}:${m}:${s} nữa sang 2027`;
+      }
+      tickCountdown();
+      setInterval(() => { if (!document.hidden) tickCountdown(); }, 1000);
 
       /* =====================================================================
        * 9. MAIN EXPERIENCE — STATE
@@ -3109,6 +3203,7 @@
       const contractReact = document.getElementById("contractReact");
       const btnYes = document.getElementById("btnYes");
       const btnNo = document.getElementById("btnNo");
+      btnNo.style.touchAction = "none";
       const dodgeCounter = document.getElementById("dodgeCounter");
 
       function initContract() {
@@ -3513,6 +3608,8 @@
       let wheelRot = 0;
       let spinNum = 0;
       let wheelBusy = false;
+      let lightPhase = 0;
+      let wheelLightTimer = null;
 
       const wheelCanvas = document.getElementById("wheelCanvas");
       const wctx = wheelCanvas.getContext("2d");
@@ -3580,16 +3677,30 @@
           wctx.restore();
         }
 
-        // Fairy lights on rim
+        // Alternating carnival fairy lights on rim
         for (let i = 0; i < 16; i++) {
           const a = (i / 16) * Math.PI * 2;
           const lx = cx + Math.cos(a) * (outerR - 7);
           const ly = cy + Math.sin(a) * (outerR - 7);
-          wctx.fillStyle = i % 2 === 0 ? "#ffffff" : "#fde047";
+          const lit = (i + lightPhase) % 2 === 0;
+          wctx.fillStyle = lit ? "#ffffff" : "#f59e0b";
           wctx.beginPath();
-          wctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+          wctx.arc(lx, ly, lit ? 3.8 : 2.6, 0, Math.PI * 2);
           wctx.fill();
         }
+      }
+
+      function startWheelLights() {
+        stopWheelLights();
+        wheelLightTimer = setInterval(() => {
+          if (document.hidden || !document.getElementById("screen-vongquay").classList.contains("active")) return;
+          lightPhase ^= 1;
+          drawWheel(wheelRot);
+        }, wheelBusy ? 140 : 650);
+      }
+
+      function stopWheelLights() {
+        if (wheelLightTimer) { clearInterval(wheelLightTimer); wheelLightTimer = null; }
       }
 
       function initWheel() {
@@ -3601,6 +3712,7 @@
         btnWheelSpin.textContent = "Quay ngay 🎰";
         spinStatus.textContent = "Lượt quay: 1 / 2 · Chạm nút QUAY ở giữa";
         drawWheel(wheelRot);
+        startWheelLights();
       }
 
       function spinWheel() {
@@ -3609,6 +3721,7 @@
         wheelBusy = true;
         wheelHub.disabled = true;
         btnWheelSpin.disabled = true;
+        startWheelLights();
 
         const isFirst = spinNum === 0;
         const arc = (Math.PI * 2) / 8;
@@ -3649,6 +3762,7 @@
           } else {
             wheelBusy = false;
             spinNum++;
+            startWheelLights();
             if (isFirst) {
               sfx("error");
               openModal(`
@@ -3708,13 +3822,17 @@
         svg.innerHTML = rects;
       }
 
+      let currentBillCode = "2027-0000";
+
       function showFinale() {
+        stopWheelLights();
         showScreen("screen-finale", "finale");
         startFireworks();
 
         // Populate receipt meta
         const num = String(Math.floor(1000 + Math.random() * 9000));
         const code = `2027-${num}`;
+        currentBillCode = code;
         const displayTo = APP.to || MODE.defaultTo;
         document.getElementById("receiptMeta").innerHTML = `
           <div>Khách hàng: <strong>${escapeHtml(displayTo)}</strong></div>
@@ -3833,6 +3951,230 @@
         document.getElementById("qrTapBtn").onclick = reveal;
       }
 
+      /* Save / Share shareable 1080x1440 Receipt PNG via pure Canvas */
+      function wrapCanvasText(ctx, text, maxW) {
+        const words = text.split(/\s+/);
+        const lines = [];
+        let line = "";
+        for (const w of words) {
+          const test = line ? `${line} ${w}` : w;
+          if (ctx.measureText(test).width > maxW && line) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function exportReceiptPng() {
+        ensureAudio();
+        const W = 1080, H = 1440;
+        const c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        const ctx = c.getContext("2d");
+
+        const grad = ctx.createRadialGradient(W * 0.25, H * 0.12, 40, W * 0.5, H * 0.5, H * 0.85);
+        if (APP.mode === "ny") {
+          grad.addColorStop(0, "#3b0c2e"); grad.addColorStop(0.55, "#1f0820"); grad.addColorStop(1, "#0e0411");
+        } else if (APP.mode === "mm") {
+          grad.addColorStop(0, "#34145f"); grad.addColorStop(0.55, "#190b33"); grad.addColorStop(1, "#0a041a");
+        } else {
+          grad.addColorStop(0, "#1d1a4a"); grad.addColorStop(0.55, "#0d122e"); grad.addColorStop(1, "#050712");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        const pCols = PALETTES[MODE.fireworkKind] || PALETTES.classic;
+        for (let i = 0; i < 65; i++) {
+          ctx.fillStyle = `rgba(255,245,210,${0.18 + Math.random() * 0.55})`;
+          ctx.beginPath();
+          ctx.arc(Math.random() * W, Math.random() * H, 1.5 + Math.random() * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (const [fx, fy, fr] of [[145, 130, 95], [935, 150, 102], [1015, 1335, 62], [65, 1335, 62]]) {
+          const fc = pCols[Math.floor(Math.random() * pCols.length)];
+          for (let a = 0; a < 22; a++) {
+            const ang = (a / 22) * Math.PI * 2;
+            ctx.fillStyle = fc;
+            ctx.globalAlpha = 0.65;
+            ctx.beginPath();
+            ctx.arc(fx + Math.cos(ang) * fr * (0.6 + (a % 2) * 0.4), fy + Math.sin(ang) * fr * (0.6 + (a % 2) * 0.4), 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = APP.mode === "ny" ? "#fbcfe8" : APP.mode === "mm" ? "#f5d0fe" : "#ffe29a";
+        ctx.font = "700 24px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("✦  HAPPY NEW YEAR  ✦", W / 2, 116);
+        ctx.fillStyle = "#f5c563";
+        ctx.font = "800 62px 'Playfair Display', Georgia, serif";
+        ctx.fillText("Chúc Mừng Năm Mới 2027", W / 2, 190);
+
+        const rx = 120, ry = 225, rw = W - 240, rh = 840;
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.5)";
+        ctx.shadowBlur = 45;
+        ctx.shadowOffsetY = 18;
+        ctx.fillStyle = "#faf5eb";
+        ctx.beginPath();
+        const tooth = 24;
+        ctx.moveTo(rx, ry);
+        for (let x = rx; x < rx + rw; x += tooth) {
+          ctx.lineTo(x + tooth / 2, ry - 12);
+          ctx.lineTo(x + tooth, ry);
+        }
+        ctx.lineTo(rx + rw, ry + rh);
+        for (let x = rx + rw; x > rx; x -= tooth) {
+          ctx.lineTo(x - tooth / 2, ry + rh + 12);
+          ctx.lineTo(x - tooth, ry + rh);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        const lx = rx + 58, rrx = rx + rw - 58;
+        ctx.fillStyle = "#231f20";
+        ctx.textAlign = "center";
+        ctx.font = "700 34px 'JetBrains Mono', monospace";
+        ctx.fillText("HÓA ĐƠN NĂM 2026", W / 2, ry + 66);
+        ctx.fillStyle = "#6b6358";
+        ctx.font = "500 22px 'JetBrains Mono', monospace";
+        ctx.fillText("Tiệm Tết 2027 · Số Đặc Biệt", W / 2, ry + 102);
+
+        const drawDash = (y) => {
+          ctx.save();
+          ctx.strokeStyle = "#b9b0a1";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([9, 7]);
+          ctx.beginPath(); ctx.moveTo(lx, y); ctx.lineTo(rrx, y); ctx.stroke();
+          ctx.restore();
+        };
+        drawDash(ry + 128);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#231f20";
+        ctx.font = "500 23px 'JetBrains Mono', monospace";
+        const displayTo = APP.to || MODE.defaultTo;
+        let cy = ry + 170;
+        ctx.fillText(`Khách hàng: ${displayTo}`, lx, cy); cy += 36;
+        ctx.fillText(`Phân loại: ${MODE.label} · ${APP.game === "vongquay" ? "Vòng quay" : "Túi mù"}`, lx, cy); cy += 36;
+        if (APP.from) { ctx.fillText(`Người lập bill: ${APP.from}`, lx, cy); cy += 36; }
+        ctx.fillText(`Mã đơn: ${currentBillCode}`, lx, cy); cy += 28;
+        drawDash(cy); cy += 42;
+
+        ctx.font = "500 23px 'JetBrains Mono', monospace";
+        for (const [k, v] of MODE.billLines) {
+          ctx.textAlign = "left"; ctx.fillStyle = "#3a3530";
+          ctx.fillText(k, lx, cy);
+          ctx.textAlign = "right"; ctx.fillStyle = "#231f20";
+          ctx.font = "700 23px 'JetBrains Mono', monospace";
+          ctx.fillText(v, rrx, cy);
+          ctx.font = "500 23px 'JetBrains Mono', monospace";
+          cy += 42;
+        }
+
+        if (officialPrize) {
+          ctx.fillStyle = "rgba(245, 197, 99, 0.28)";
+          ctx.fillRect(lx - 12, cy - 28, rrx - lx + 24, 54);
+          ctx.textAlign = "left"; ctx.fillStyle = "#231f20";
+          ctx.font = "500 22px 'JetBrains Mono', monospace";
+          ctx.fillText("Quà đã chốt", lx, cy + 7);
+          ctx.textAlign = "right"; ctx.fillStyle = "#9f1239";
+          ctx.font = "700 21px 'JetBrains Mono', monospace";
+          ctx.fillText(officialPrize.slice(0, 32), rrx, cy + 7);
+          cy += 58;
+        }
+
+        drawDash(cy - 10);
+        cy += 38;
+        ctx.textAlign = "left"; ctx.fillStyle = "#231f20";
+        ctx.font = "700 26px 'JetBrains Mono', monospace";
+        ctx.fillText("TỔNG CỘNG:", lx, cy);
+        ctx.textAlign = "right"; ctx.fillStyle = "#b91c1c";
+        ctx.font = "700 24px 'JetBrains Mono', monospace";
+        ctx.fillText(MODE.billTotal, rrx, cy);
+
+        ctx.save();
+        ctx.translate(rrx - 135, cy + 62);
+        ctx.rotate(-0.1);
+        ctx.fillStyle = "rgba(250, 245, 235, 0.92)";
+        ctx.fillRect(-130, -25, 260, 50);
+        ctx.strokeStyle = "#dc2626";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(-130, -25, 260, 50);
+        ctx.fillStyle = "#dc2626";
+        ctx.textAlign = "center";
+        ctx.font = "800 22px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText(MODE.stamp, 0, 8);
+        ctx.restore();
+
+        let seed = 0;
+        for (let i = 0; i < currentBillCode.length; i++) seed = (seed * 31 + currentBillCode.charCodeAt(i)) >>> 0;
+        const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+        let bx = W / 2 - 200;
+        ctx.fillStyle = "#231f20";
+        while (bx < W / 2 + 200) {
+          const bw = rnd() < 0.28 ? 7 : 3.5;
+          ctx.fillRect(bx, ry + rh - 102, bw, 56);
+          bx += bw + (rnd() < 0.45 ? 5 : 3);
+        }
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#5d554a";
+        ctx.font = "500 20px 'JetBrains Mono', monospace";
+        ctx.fillText(currentBillCode, W / 2, ry + rh - 18);
+
+        const wy = 1115, wh = 240;
+        ctx.fillStyle = "rgba(255,255,255,0.09)";
+        ctx.strokeStyle = "rgba(255,255,255,0.24)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(100, wy, W - 200, wh, 30);
+        else ctx.rect(100, wy, W - 200, wh);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = "#fff8ee";
+        ctx.font = "500 27px 'Be Vietnam Pro', sans-serif";
+        ctx.textAlign = "center";
+        const wishStr = (APP.wish || MODE.wish).replace(/\s+/g, " ").trim();
+        const wLines = wrapCanvasText(ctx, wishStr, W - 290).slice(0, 6);
+        const startY = wy + (wh - wLines.length * 38) / 2 + 28;
+        wLines.forEach((ln, idx) => ctx.fillText(ln, W / 2, startY + idx * 38));
+
+        ctx.fillStyle = "rgba(255,240,210,0.52)";
+        ctx.font = "500 20px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Tiệm Tết 2027 · Chúc Mừng Năm Mới ✨", W / 2, 1404);
+
+        c.toBlob(async (blob) => {
+          if (!blob) { showToast("Không tạo được ảnh, thử chụp màn hình nha!"); return; }
+          const filename = `hoa-don-2026-${APP.mode}.png`;
+          try {
+            if (typeof File === "function" && navigator.canShare) {
+              const file = new File([blob], filename, { type: "image/png" });
+              if (navigator.canShare({ files: [file] })) {
+                await navigator.share({ title: "Hóa Đơn Năm 2026", text: "Chúc Mừng Năm Mới 2027!", files: [file] });
+                return;
+              }
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = filename;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          sfx("win");
+          showToast("Đã lưu ảnh hóa đơn! Khoe Story thôi 📸");
+        }, "image/png");
+      }
+
+      document.getElementById("btnSaveCard").addEventListener("click", exportReceiptPng);
+
       // Tap sky on finale screen to launch extra fireworks
       document.getElementById("screen-finale").addEventListener("click", (e) => {
         if (e.target.closest("button, a, .receipt, .wish-card")) return;
@@ -3867,6 +4209,8 @@
         errorAlert.classList.remove("show");
         fxMode = "embers";
         if (fwTimer) { clearInterval(fwTimer); fwTimer = null; }
+        stopWheelLights();
+        rockets = [];
         floaters = [];
         particles = [];
         showScreen("screen-intro", "intro");
