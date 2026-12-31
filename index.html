@@ -1,0 +1,3390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A0A0D" />
+  <title>Thiệp Chúc Mừng Năm Mới 2027</title>
+
+  <!-- Open Graph disguise card for Zalo / Messenger / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Thiệp Chúc Mừng Năm Mới 2027" />
+  <meta property="og:description" content="Một lời chúc đặc biệt đang chờ bạn mở khoá ✨" />
+  <meta property="og:image" content="./og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Thiệp Chúc Mừng Năm Mới 2027" />
+  <meta name="twitter:description" content="Một lời chúc đặc biệt đang chờ bạn mở khoá ✨" />
+  <meta name="twitter:image" content="./og-preview.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-1: #18080c;
+      --bg-2: #490c18;
+      --bg-3: #22070c;
+      --accent: #f5c563;
+      --accent-2: #ffe29a;
+      --accent-ink: #2b1205;
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface-border: rgba(245, 197, 99, 0.34);
+      --text: #fff8ee;
+      --muted: rgba(255, 240, 220, 0.78);
+      --danger: #ff6b6b;
+      --radius: 24px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Dynamic palettes per mode during Stages 2-3 */
+    body[data-stage="play"][data-mode="ban"] {
+      --bg-1: #450a0a;
+      --bg-2: #991b1b;
+      --bg-3: #c2410c;
+      --accent: #facc15;
+      --accent-2: #fef08a;
+      --accent-ink: #451a03;
+      --surface: rgba(255, 250, 240, 0.14);
+      --surface-border: rgba(250, 204, 21, 0.45);
+    }
+
+    body[data-stage="play"][data-mode="em"] {
+      --bg-1: #7c2d12;
+      --bg-2: #b91c1c;
+      --bg-3: #ea580c;
+      --accent: #fde047;
+      --accent-2: #fef9c3;
+      --accent-ink: #431407;
+      --surface: rgba(255, 250, 240, 0.15);
+      --surface-border: rgba(253, 224, 71, 0.48);
+    }
+
+    body[data-stage="play"][data-mode="ny"] {
+      --bg-1: #4c0519;
+      --bg-2: #9d174d;
+      --bg-3: #be185d;
+      --accent: #f8d49a;
+      --accent-2: #fbcfe8;
+      --accent-ink: #4c0519;
+      --surface: rgba(255, 240, 246, 0.14);
+      --surface-border: rgba(251, 207, 232, 0.46);
+    }
+
+    body[data-stage="play"][data-mode="mm"] {
+      --bg-1: #231048;
+      --bg-2: #5b21b6;
+      --bg-3: #9d174d;
+      --accent: #fde68a;
+      --accent-2: #f5d0fe;
+      --accent-ink: #2e1065;
+      --surface: rgba(250, 245, 255, 0.13);
+      --surface-border: rgba(245, 208, 254, 0.42);
+    }
+
+    /* Night sky palettes for Stage 4 finale */
+    body[data-stage="finale"] {
+      --bg-1: #060814;
+      --bg-2: #0f1535;
+      --bg-3: #1b1332;
+      --accent: #f5c563;
+      --accent-2: #ffe29a;
+      --accent-ink: #241002;
+    }
+
+    body[data-stage="finale"][data-mode="ny"] {
+      --bg-1: #140615;
+      --bg-2: #2d0b26;
+      --bg-3: #180923;
+      --accent: #f9a8d4;
+      --accent-2: #fde68a;
+      --accent-ink: #3b0724;
+    }
+
+    body[data-stage="finale"][data-mode="mm"] {
+      --bg-1: #0c0620;
+      --bg-2: #231047;
+      --bg-3: #3b1345;
+      --accent: #e9d5ff;
+      --accent-2: #fde68a;
+      --accent-ink: #220b45;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: radial-gradient(circle at 20% 10%, var(--bg-3) 0%, var(--bg-2) 48%, var(--bg-1) 100%);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      transition: background 0.8s ease;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      padding: calc(64px + var(--safe-top)) calc(16px + var(--safe-right)) calc(26px + var(--safe-bottom)) calc(16px + var(--safe-left));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    code {
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .audio-btn {
+      position: fixed;
+      top: calc(12px + var(--safe-top));
+      right: calc(14px + var(--safe-right));
+      z-index: 60;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 10, 18, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .audio-btn:active { transform: scale(0.92); }
+    .audio-btn.is-muted { opacity: 0.72; }
+
+    /* Shared screen system */
+    .screen {
+      display: none;
+      width: 100%;
+      animation: screenIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      18% { transform: translateX(-8px) rotate(-4deg); }
+      36% { transform: translateX(8px) rotate(4deg); }
+      54% { transform: translateX(-6px) rotate(-3deg); }
+      72% { transform: translateX(6px) rotate(3deg); }
+      90% { transform: translateX(-3px) rotate(-1deg); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes sheen {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      100% { transform: translateX(240%) skewX(-22deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 197, 99, 0.35), 0 12px 30px rgba(0, 0, 0, 0.35); }
+      50% { box-shadow: 0 0 0 14px rgba(245, 197, 99, 0), 0 16px 36px rgba(0, 0, 0, 0.42); }
+    }
+
+    .card {
+      width: 100%;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card.is-shaking { animation: shake 0.48s ease; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .btn:active { transform: scale(0.95); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%);
+      color: var(--accent-ink);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-block { width: 100%; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--surface-border);
+      color: var(--accent-2);
+    }
+
+    /* ================= SCREEN 1: LUXURY DISGUISE + FINGERPRINT ================= */
+    .velvet-card {
+      background: linear-gradient(165deg, rgba(84, 14, 28, 0.92) 0%, rgba(34, 7, 13, 0.96) 100%);
+      border: 1.5px solid rgba(245, 197, 99, 0.5);
+      padding: 28px 20px 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), inset 0 0 60px rgba(245, 197, 99, 0.07);
+    }
+
+    .corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .corner.tl { top: 10px; left: 10px; }
+    .corner.tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .corner.bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .corner.br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+    .velvet-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(245, 197, 99, 0.85);
+      margin-bottom: 10px;
+    }
+
+    .velvet-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 7.5vw, 36px);
+      line-height: 1.18;
+      margin: 0;
+      background: linear-gradient(180deg, #fff5d6 0%, #f5c563 55%, #d69833 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .velvet-year {
+      font-family: var(--font-serif);
+      font-size: clamp(44px, 12vw, 56px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      margin: 2px 0 12px;
+      color: #f5c563;
+      text-shadow: 0 4px 28px rgba(245, 197, 99, 0.35);
+    }
+
+    .velvet-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto 14px;
+      width: 72%;
+      color: rgba(245, 197, 99, 0.7);
+      font-size: 12px;
+    }
+    .velvet-divider::before,
+    .velvet-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 197, 99, 0.6), transparent);
+    }
+
+    .recipient-box {
+      background: rgba(245, 197, 99, 0.07);
+      border: 1px dashed rgba(245, 197, 99, 0.35);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+    }
+
+    .recipient-label {
+      font-size: 12px;
+      color: rgba(255, 236, 200, 0.75);
+      margin-bottom: 4px;
+    }
+
+    .recipient-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffe29a;
+      word-break: break-word;
+    }
+
+    .sender-tag {
+      font-size: 12px;
+      color: rgba(255, 230, 190, 0.68);
+      margin-top: 4px;
+    }
+
+    .scanner-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0 18px;
+    }
+
+    .scanner-btn {
+      width: 112px;
+      height: 112px;
+      border-radius: 999px;
+      border: none;
+      padding: 5px;
+      background: conic-gradient(from 0deg, #f5c563 var(--prog, 0%), rgba(245, 197, 99, 0.16) 0%);
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 0 32px rgba(245, 197, 99, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.25s ease;
+    }
+
+    .scanner-btn.is-holding {
+      transform: scale(0.95);
+      box-shadow: 0 0 46px rgba(245, 197, 99, 0.48);
+    }
+
+    .scanner-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: radial-gradient(circle, #3a0c16 0%, #1d060b 100%);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      height: 2px;
+      background: #ffe29a;
+      box-shadow: 0 0 12px #f5c563;
+      top: 12%;
+      opacity: 0;
+    }
+
+    .scanner-btn.is-holding .scan-line {
+      opacity: 1;
+      animation: scanSweep 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes scanSweep {
+      from { top: 18%; }
+      to { top: 82%; }
+    }
+
+    .scanner-icon {
+      width: 52px;
+      height: 52px;
+      color: #f5c563;
+      opacity: 0.92;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .scanner-btn.is-stuck .scanner-icon {
+      color: #ff7b7b;
+    }
+
+    .scanner-hint {
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(245, 197, 99, 0.22);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d97706, #f5c563, #fff1b8);
+      transition: width 0.08s linear;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 232, 185, 0.8);
+      margin-top: 6px;
+    }
+
+    .error-alert {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 82, 82, 0.16);
+      border: 1px solid rgba(255, 120, 120, 0.5);
+      text-align: left;
+      animation: screenIn 0.35s ease both;
+    }
+
+    .error-alert.show { display: block; }
+
+    .error-alert-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff9d9d;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .error-alert-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #fff6f6;
+      margin: 0 0 12px;
+    }
+
+    #btnAfterError {
+      font-size: 13.5px;
+      padding: 13px 14px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 370px) {
+      #btnAfterError {
+        white-space: normal;
+        font-size: 13px;
+      }
+    }
+
+    /* ================= SCREEN 2: RUNAWAY CONTRACT ================= */
+    .stage-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 12px 0 8px;
+      color: #fff;
+    }
+
+    .meme-badge {
+      width: 92px;
+      height: 92px;
+      margin: 10px auto 12px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+
+    .meme-badge.pop {
+      animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.75) rotate(-8deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .contract-question {
+      font-size: 17px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #fffaf0;
+      margin: 8px 0 12px;
+    }
+
+    .contract-react {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px dashed rgba(255, 255, 255, 0.26);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .contract-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      min-height: 118px;
+      justify-content: center;
+    }
+
+    #btnYes {
+      min-width: 210px;
+      font-size: 16px;
+      z-index: 5;
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    #btnYes.is-hero {
+      animation: pulseGlow 1.5s infinite;
+    }
+
+    #btnNo {
+      background: rgba(20, 12, 18, 0.45);
+      color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 11px 22px;
+      font-size: 14px;
+      z-index: 55;
+      transition: left 0.16s cubic-bezier(0.22, 1, 0.36, 1), top 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    #btnNo.is-floating {
+      position: fixed;
+      margin: 0;
+    }
+
+    #btnNo.is-gone {
+      opacity: 0;
+      transform: scale(0.2) rotate(120deg);
+      pointer-events: none;
+    }
+
+    .dodge-counter {
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ================= SCREEN 3A: BLIND BOX (TÚI MÙ) ================= */
+    .pouch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+      margin: 16px 0 18px;
+    }
+
+    .pouch {
+      position: relative;
+      height: 116px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 224, 130, 0.52);
+      background: linear-gradient(145deg, rgba(235, 58, 70, 0.92), rgba(145, 22, 42, 0.96));
+      color: #fff3c4;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.26);
+      transition: transform 0.2s ease, opacity 0.25s ease;
+      padding: 10px;
+    }
+
+    body[data-mode="mm"] .pouch {
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.92), rgba(157, 23, 77, 0.95));
+      border-color: rgba(245, 208, 254, 0.58);
+    }
+
+    body[data-mode="ny"] .pouch {
+      background: linear-gradient(145deg, rgba(219, 39, 119, 0.92), rgba(136, 19, 55, 0.96));
+      border-color: rgba(253, 224, 171, 0.58);
+    }
+
+    .pouch::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+      transform: translateX(-140%) skewX(-22deg);
+    }
+
+    .pouch:not(.is-opened):hover::before,
+    .pouch:not(.is-opened):nth-child(odd)::before {
+      animation: sheen 3.2s infinite;
+    }
+
+    .pouch:not(.is-opened):nth-child(even)::before {
+      animation: sheen 3.2s 1.4s infinite;
+    }
+
+    .pouch::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      border-bottom: 1.5px dashed rgba(255, 230, 150, 0.55);
+      background: rgba(0, 0, 0, 0.14);
+      pointer-events: none;
+    }
+
+    .pouch:active { transform: scale(0.95); }
+    .pouch.is-ripping { animation: shake 0.55s ease; }
+
+    .pouch.is-opened {
+      background: rgba(255, 255, 255, 0.12);
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: none;
+    }
+
+    .pouch.is-opened::after,
+    .pouch.is-opened::before { display: none; }
+
+    .pouch-emoji { font-size: 30px; margin-top: 8px; }
+    .pouch-label { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+    .pouch.is-opened .pouch-emoji { font-size: 18px; margin-top: 0; }
+    .pouch.is-opened .pouch-mini-title { font-size: 11px; line-height: 1.3; font-weight: 700; color: #fff; }
+    .pouch.is-official {
+      border-style: solid;
+      border-color: var(--accent);
+      background: rgba(255, 224, 130, 0.18);
+    }
+
+    .reveal-card {
+      display: none;
+      width: 100%;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: screenIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .reveal-card.show { display: block; }
+
+    .reveal-card.tier-SSR {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(244, 63, 94, 0.25), rgba(168, 85, 247, 0.25));
+      border: 2px solid #fcd34d;
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.32);
+    }
+
+    .reveal-card.tier-SR {
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.28), rgba(245, 197, 99, 0.2));
+      border: 2px solid #e9d5ff;
+      box-shadow: 0 0 26px rgba(192, 132, 252, 0.25);
+    }
+
+    .reveal-card.tier-R {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .tier-SSR .tier-badge { background: linear-gradient(90deg, #fde047, #fb923c); color: #3b0f00; }
+    .tier-SR .tier-badge { background: linear-gradient(90deg, #e9d5ff, #fde68a); color: #2e1065; }
+    .tier-R .tier-badge { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
+    .reveal-official-tag {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.26);
+      color: var(--accent-2);
+    }
+
+    .reveal-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 2px 0 6px;
+      color: #fff;
+    }
+
+    .reveal-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 250, 240, 0.9);
+      margin: 0;
+    }
+
+    /* ================= SCREEN 3B: RIGGED WHEEL ================= */
+    .wheel-stage {
+      position: relative;
+      width: min(306px, 78vw);
+      height: min(306px, 78vw);
+      margin: 34px auto 20px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 28px solid #fff3b0;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+      z-index: 6;
+      transform-origin: 50% 6px;
+      transition: transform 0.06s ease;
+    }
+
+    .wheel-pointer.tick { transform: translateX(-50%) rotate(-14deg); }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    .wheel-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      border: 3px solid #fff6d1;
+      background: linear-gradient(145deg, #f59e0b, #b91c1c);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .wheel-hub:active { transform: translate(-50%, -50%) scale(0.92); }
+    .wheel-hub:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .spin-status {
+      font-size: 13px;
+      color: rgba(255, 245, 220, 0.85);
+      margin-bottom: 4px;
+    }
+
+    /* ================= SCREEN 4: FINALE + THERMAL RECEIPT ================= */
+    .finale-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .finale-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 6px;
+    }
+
+    .finale-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 8vw, 36px);
+      line-height: 1.15;
+      margin: 0;
+      background: linear-gradient(180deg, #fff8dc 0%, var(--accent) 60%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 30px rgba(245, 197, 99, 0.28);
+    }
+
+    .finale-tap-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Thermal printer slot */
+    .printer-slot {
+      width: 92%;
+      height: 12px;
+      margin: 0 auto -6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1f2438 0%, #05070e 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      z-index: 4;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .receipt-clip {
+      width: 88%;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 3;
+      padding-top: 2px;
+    }
+
+    .receipt {
+      background: #faf5eb;
+      color: #231f20;
+      font-family: var(--font-mono);
+      padding: 24px 18px 26px;
+      position: relative;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      background-image:
+        radial-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 0);
+      background-size: 10px 10px;
+    }
+
+    .receipt::before,
+    .receipt::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background-size: 16px 12px;
+      background-repeat: repeat-x;
+    }
+
+    .receipt::before {
+      top: -11px;
+      background-image:
+        linear-gradient(135deg, transparent 50%, #faf5eb 50%),
+        linear-gradient(225deg, transparent 50%, #faf5eb 50%);
+    }
+
+    .receipt::after {
+      bottom: -11px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #faf5eb 50%),
+        linear-gradient(-45deg, transparent 50%, #faf5eb 50%);
+    }
+
+    .receipt-head {
+      text-align: center;
+      border-bottom: 1.5px dashed #b9b0a1;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-shop {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .receipt-sub {
+      font-size: 10.5px;
+      color: #6b6358;
+      margin-top: 2px;
+    }
+
+    .receipt-meta {
+      font-size: 11px;
+      line-height: 1.65;
+      border-bottom: 1.5px dashed #b9b0a1;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      padding: 4px 0;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+
+    .receipt-row.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .receipt-row .val {
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .receipt-row.is-prize {
+      background: rgba(245, 197, 99, 0.22);
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin: 6px -4px 4px;
+    }
+
+    .receipt-row.is-prize .val {
+      white-space: normal;
+      max-width: 56%;
+      color: #9f1239;
+    }
+
+    .receipt-total {
+      border-top: 1.5px dashed #231f20;
+      margin-top: 10px;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .receipt-total.visible { opacity: 1; }
+    .receipt-total .total-val {
+      text-align: right;
+      color: #b91c1c;
+      font-size: 13px;
+    }
+
+    .receipt-stamp-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin: 10px 2px 4px;
+    }
+
+    .receipt-stamp {
+      display: inline-block;
+      transform: rotate(-8deg) scale(1.35);
+      opacity: 0;
+      border: 2.5px solid #dc2626;
+      color: #dc2626;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(250, 245, 235, 0.92);
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+
+    .receipt-stamp.stamped {
+      opacity: 0.88;
+      transform: rotate(-8deg) scale(1);
+    }
+
+    .receipt-barcode {
+      margin-top: 10px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .receipt-barcode.visible { opacity: 1; }
+    .receipt-barcode svg {
+      width: 100%;
+      max-width: 210px;
+      height: 36px;
+    }
+    .receipt-code-txt {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: #5d554a;
+      margin-top: 2px;
+    }
+
+    .wish-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .wish-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #fff9f0;
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .finale-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .finale-actions .btn { flex: 1 1 140px; }
+
+    .mini-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .mini-footer a {
+      color: rgba(255, 232, 185, 0.8);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(255, 232, 185, 0.45);
+    }
+
+    /* ================= MODAL (WHEEL RESULT / QR) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(8, 5, 14, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(165deg, #2b1322 0%, #150b16 100%);
+      border: 1.5px solid rgba(245, 197, 99, 0.55);
+      border-radius: 26px;
+      padding: 24px 20px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+      animation: popModal 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      position: relative;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    @keyframes popModal {
+      from { transform: scale(0.84) translateY(16px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .qr-frame {
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px auto;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      max-width: 238px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .qr-frame svg,
+    .qr-frame img {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    .qr-reveal-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(245, 197, 99, 0.14);
+      border: 1.5px solid rgba(245, 197, 99, 0.55);
+      font-size: 14px;
+      line-height: 1.55;
+      color: #fff7e6;
+      animation: screenIn 0.32s ease both;
+    }
+    .qr-reveal-box.show { display: block; }
+
+    /* ================= BUILDER (?tao=1) ================= */
+    .builder-card {
+      text-align: left;
+      padding: 24px 20px;
+      background: linear-gradient(165deg, rgba(64, 14, 24, 0.94), rgba(20, 8, 16, 0.96));
+    }
+
+    .builder-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 7px;
+    }
+
+    .seg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .seg-grid.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      border-color: var(--accent);
+      background: rgba(245, 197, 99, 0.22);
+      color: var(--accent-2);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .input, .textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 12px 13px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      margin: 10px 0 14px;
+    }
+
+    .check-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: #f5c563;
+    }
+
+    .link-output {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px dashed rgba(245, 197, 99, 0.45);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #ffe29a;
+      word-break: break-all;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    .builder-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hint-note {
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(255, 240, 220, 0.7);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #1c1917;
+      color: #fef08a;
+      border: 1px solid rgba(245, 197, 99, 0.55);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+      white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body data-stage="intro" data-mode="ban">
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <button id="audioToggle" class="audio-btn" type="button" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+
+  <main class="app-shell">
+    <!-- ==================== SCREEN 1: DISGUISE & FINGERPRINT ==================== -->
+    <section id="screen-intro" class="screen active" aria-label="Màn mở đầu">
+      <div class="card velvet-card" id="introCard">
+        <svg class="corner tl" viewBox="0 0 36 36" fill="none" stroke="#f5c563" stroke-width="1.5">
+          <path d="M2 34V6a4 4 0 0 1 4-4h28M8 22V10a2 2 0 0 1 2-2h12" />
+          <circle cx="8" cy="8" r="2" fill="#f5c563" />
+        </svg>
+        <svg class="corner tr" viewBox="0 0 36 36" fill="none" stroke="#f5c563" stroke-width="1.5">
+          <path d="M2 34V6a4 4 0 0 1 4-4h28M8 22V10a2 2 0 0 1 2-2h12" />
+          <circle cx="8" cy="8" r="2" fill="#f5c563" />
+        </svg>
+        <svg class="corner bl" viewBox="0 0 36 36" fill="none" stroke="#f5c563" stroke-width="1.5">
+          <path d="M2 34V6a4 4 0 0 1 4-4h28M8 22V10a2 2 0 0 1 2-2h12" />
+          <circle cx="8" cy="8" r="2" fill="#f5c563" />
+        </svg>
+        <svg class="corner br" viewBox="0 0 36 36" fill="none" stroke="#f5c563" stroke-width="1.5">
+          <path d="M2 34V6a4 4 0 0 1 4-4h28M8 22V10a2 2 0 0 1 2-2h12" />
+          <circle cx="8" cy="8" r="2" fill="#f5c563" />
+        </svg>
+
+        <div class="velvet-kicker">✦ Thiệp Điện Tử Cao Cấp ✦</div>
+        <h1 class="velvet-title">Chúc Mừng<br />Năm Mới</h1>
+        <div class="velvet-year">2027</div>
+        <div class="velvet-divider">❖</div>
+
+        <div class="recipient-box">
+          <div class="recipient-label">Thân gửi</div>
+          <div class="recipient-name" id="introRecipient">Bạn thân</div>
+          <div class="sender-tag hidden" id="introSender"></div>
+        </div>
+
+        <div class="scanner-wrap">
+          <button id="scanBtn" class="scanner-btn" type="button" aria-label="Chạm giữ để quét vân tay mở khoá">
+            <span class="scanner-inner">
+              <span class="scan-line"></span>
+              <svg class="scanner-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <path d="M16 26c0-9 7.2-16 16-16s16 7 16 16" />
+                <path d="M12 34c0-11 9-20 20-20s20 9 20 20c0 6-1 11-3 15" />
+                <path d="M21 30c0-6.1 4.9-11 11-11s11 4.9 11 11c0 8-2.5 16-7 22" />
+                <path d="M26 30c0-3.3 2.7-6 6-6s6 2.7 6 6c0 9-3 17-9 24" />
+                <path d="M32 30c0 8-2.5 14.5-6.5 20" />
+                <path d="M16 37c1 6-1 10-4 14" />
+                <path d="M21 40c-.5 5-2 9-5 13" />
+              </svg>
+            </span>
+          </button>
+          <div id="scanHint" class="scanner-hint">Chạm giữ 2 giây để mở khoá lộc 2027 ✨</div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="scanBar"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="scanLabel">Sẵn sàng xác thực vận khí...</span>
+            <span id="scanPct">0%</span>
+          </div>
+        </div>
+
+        <div id="errorAlert" class="error-alert" role="status">
+          <div class="error-alert-title">⚠️ HỆ THỐNG TẠM DỪNG Ở 99.9%</div>
+          <p class="error-alert-text" id="errorText"></p>
+          <button id="btnAfterError" class="btn btn-primary btn-block" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: RUNAWAY CONTRACT ==================== -->
+    <section id="screen-contract" class="screen" aria-label="Hợp đồng năm mới 2027">
+      <div class="card">
+        <span class="pill">📜 Cam kết đầu năm</span>
+        <div id="contractMeme" class="meme-badge">😏</div>
+        <p id="contractQuestion" class="contract-question"></p>
+        <div id="contractReact" class="contract-react">Chọn thật lòng nhé, năm mới không nói dối đâu!</div>
+
+        <div class="contract-actions">
+          <button id="btnYes" class="btn btn-primary" type="button"></button>
+          <button id="btnNo" class="btn" type="button"></button>
+        </div>
+        <div id="dodgeCounter" class="dodge-counter"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3A: BLIND BOX ==================== -->
+    <section id="screen-tuimu" class="screen" aria-label="Xé Túi Mù 2027">
+      <div class="card">
+        <span class="pill">🎁 Xé Túi Mù 2027</span>
+        <h2 class="stage-title">Chọn 1 túi theo nhân phẩm đầu năm</h2>
+        <p id="tuimuSub" style="font-size:13.5px;color:var(--muted);margin:0;">Chạm vào túi bất kỳ để xé (túi đầu tiên là quà chính thức ghi vào hoá đơn!)</p>
+
+        <div id="pouchGrid" class="pouch-grid"></div>
+
+        <div id="revealCard" class="reveal-card" role="status">
+          <div>
+            <span id="revealTier" class="tier-badge">SSR</span>
+            <span id="revealOfficial" class="reveal-official-tag hidden">Chính thức</span>
+          </div>
+          <div id="revealTitle" class="reveal-title"></div>
+          <p id="revealDesc" class="reveal-desc"></p>
+        </div>
+
+        <button id="btnToFinaleFromBox" class="btn btn-primary btn-block hidden" type="button">Xem Hóa Đơn Tổng Kết 2026 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3B: RIGGED WHEEL ==================== -->
+    <section id="screen-vongquay" class="screen" aria-label="Vòng Quay Lì Xì Bịp">
+      <div class="card">
+        <span class="pill">🎡 Vòng Quay Lì Xì 2027</span>
+        <h2 class="stage-title">Thử nhân phẩm đầu năm nào!</h2>
+        <div id="spinStatus" class="spin-status">Lượt quay: 1 / 2 · Chạm nút QUAY ở giữa</div>
+
+        <div class="wheel-stage">
+          <div id="wheelPointer" class="wheel-pointer"></div>
+          <canvas id="wheelCanvas" width="320" height="320"></canvas>
+          <button id="wheelHub" class="wheel-hub" type="button">QUAY</button>
+        </div>
+
+        <button id="btnWheelSpin" class="btn btn-primary btn-block" type="button">Quay ngay 🎰</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: FINALE + RECEIPT ==================== -->
+    <section id="screen-finale" class="screen" aria-label="Chúc mừng năm mới 2027">
+      <div class="finale-header">
+        <div class="finale-kicker">✦ Happy New Year ✦</div>
+        <h2 class="finale-title">Chúc Mừng Năm Mới 2027</h2>
+        <div class="finale-tap-hint">Chạm vào khoảng trời bất kỳ để bắn thêm pháo hoa 🎆</div>
+      </div>
+
+      <div class="printer-slot" aria-hidden="true"></div>
+      <div class="receipt-clip">
+        <article class="receipt" aria-label="Hóa đơn tổng kết năm 2026">
+          <div class="receipt-head">
+            <div class="receipt-shop">HÓA ĐƠN NĂM 2026</div>
+            <div class="receipt-sub">Tiệm Tết 2027 · Số Đặc Biệt · Xuất Bill Lúc 00:00</div>
+          </div>
+
+          <div class="receipt-meta" id="receiptMeta"></div>
+          <div id="receiptLines"></div>
+
+          <div class="receipt-total" id="receiptTotal">
+            <span>TỔNG CỘNG:</span>
+            <span class="total-val" id="receiptTotalVal"></span>
+          </div>
+
+          <div class="receipt-stamp-wrap">
+            <div class="receipt-stamp" id="receiptStamp">ĐÃ DUYỆT 2027</div>
+          </div>
+
+          <div class="receipt-barcode" id="receiptBarcode">
+            <svg id="barcodeSvg" viewBox="0 0 210 38" aria-hidden="true"></svg>
+            <div class="receipt-code-txt" id="receiptCodeTxt">2027-0000</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="wish-card">
+        <p class="wish-text" id="finaleWish"></p>
+      </div>
+
+      <div class="finale-actions">
+        <button id="btnQr" class="btn btn-primary" type="button">🎁 Quét QR nhận lì xì bí mật</button>
+        <button id="btnReplay" class="btn btn-ghost" type="button">🔁 Xem lại</button>
+      </div>
+
+      <div class="mini-footer">
+        Muốn gửi một link khác? <a href="?tao=1" id="linkToBuilder">Tạo link riêng</a>
+      </div>
+    </section>
+
+    <!-- ==================== BUILDER SCREEN (?tao=1) ==================== -->
+    <section id="screen-builder" class="screen" aria-label="Tạo link chúc Tết 2027">
+      <div class="card builder-card">
+        <div class="builder-header">
+          <span class="pill">🛠 Công cụ ẩn</span>
+          <h2 class="stage-title" style="margin-bottom:4px;">Tạo Link Chúc Tết 2027</h2>
+          <p style="font-size:13px;color:var(--muted);margin:0;">Điền xong bấm Copy link gửi Zalo / Messenger là xong!</p>
+        </div>
+
+        <div class="field">
+          <label>1. Chọn đối tượng</label>
+          <div class="seg-grid" id="bModeGroup">
+            <button type="button" class="seg-btn active" data-val="ban">🤝 Bạn bè</button>
+            <button type="button" class="seg-btn" data-val="em">🧧 Em</button>
+            <button type="button" class="seg-btn" data-val="ny">❤️ Người yêu</button>
+            <button type="button" class="seg-btn" data-val="mm">💜 Mập mờ</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>2. Chọn minigame Màn 3</label>
+          <div class="seg-grid" id="bGameGroup">
+            <button type="button" class="seg-btn active" data-val="tuimu">🎁 Xé Túi Mù</button>
+            <button type="button" class="seg-btn" data-val="vongquay">🎡 Vòng Quay Bịp</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bTo">3. Tên / biệt danh người nhận (tuỳ chọn)</label>
+          <input id="bTo" class="input" type="text" maxlength="40" placeholder="VD: Minh, Bé Bông, Linh..." />
+        </div>
+
+        <div class="field">
+          <label for="bFrom">4. Tên người gửi (tuỳ chọn)</label>
+          <input id="bFrom" class="input" type="text" maxlength="32" placeholder="VD: Thông, Anh trai, Crush..." />
+        </div>
+
+        <div class="field">
+          <label for="bWish">5. Lời chúc riêng ở Màn 4 (để trống = dùng câu mẫu)</label>
+          <textarea id="bWish" class="textarea" maxlength="420" placeholder="Gõ lời chúc riêng của bạn..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>6. Nút QR cuối Hoá đơn</label>
+          <div class="seg-grid three" id="bQrGroup">
+            <button type="button" class="seg-btn active" data-val="troll">🤡 QR Troll</button>
+            <button type="button" class="seg-btn" data-val="real">💸 QR Thật</button>
+            <button type="button" class="seg-btn" data-val="off">Ẩn</button>
+          </div>
+        </div>
+
+        <div class="field hidden" id="bQrImgField">
+          <label for="bQrImg">Đường dẫn / link ảnh QR lì xì thật</label>
+          <input id="bQrImg" class="input" type="text" value="qr.png" placeholder="qr.png hoặc https://..." />
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="bHide" checked />
+          <span>Giấu lời chúc & thông tin trong link (<code>?d=...</code>) để khỏi lộ kịch bản</span>
+        </label>
+
+        <button id="bGenerateBtn" class="btn btn-primary btn-block" type="button">✨ Tạo & Copy Link</button>
+
+        <div id="bLinkOut" class="link-output"></div>
+
+        <div class="builder-actions">
+          <button id="bCopyBtn" class="btn btn-ghost" type="button">📋 Copy lại</button>
+          <button id="bPreviewBtn" class="btn btn-ghost" type="button">👁 Xem thử</button>
+        </div>
+
+        <div class="hint-note">
+          <strong>Mẹo GitHub Pages:</strong> Đặt ảnh <code>qr.png</code> cạnh <code>index.html</code> nếu dùng <em>QR Thật</em>. Khi dán link lên Zalo/Messenger, ảnh bìa <code>og-preview.png</code> luôn ngụy trang thành <em>"Thiệp Chúc Mừng Năm Mới 2027"</em>!
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL (WHEEL / QR) ==================== -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Đóng">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+       * 1. CONTENT CONFIG (Approved Blueprint: ban, em, ny, mm)
+       * ===================================================================== */
+      const MODES = {
+        ban: {
+          label: "Bạn bè",
+          defaultTo: "mày",
+          introFallback: "Bạn thân",
+          errorText: "Lỗi 404: Chưa phát hiện ý thức trả kèo đúng giờ của mày trong năm 2027.",
+          errorBtn: "Thôi tha cho mày, bấm vào đây →",
+          question: "Hứa với tao năm 2027 bớt bùng kèo, bớt seen không rep và không đòi tao lì xì nhé?",
+          yesText: "Chốt kèo luôn 🤝",
+          noText: "Không đời nào",
+          dodges: [
+            "Định bùng tiếp à mày?",
+            "Trượt tay nha bạn hiền!",
+            "Nút này tao gắn motor rồi, bắt không kịp đâu.",
+            "Bấm \"Chốt kèo\" đi cho tình bạn bền lâu!",
+            "Cố chấp thế, định qua năm mới vẫn lẻ loi à?",
+            "Rồi xong, nút Không nghỉ chơi với mày rồi!"
+          ],
+          dodgeEmojis: ["😏", "🤨", "🏃", "😤", "🙃", "🫠", "🥳"],
+          boxes: [
+            { tier: "SSR", title: "Thẻ Miễn Bùng Kèo 1 Lần", desc: "Được phép huỷ hẹn sát giờ 1 lần trong năm 2027 mà tao không chửi. (Chỉ dùng 1 lần, cấm lạm dụng!)" },
+            { tier: "SSR", title: "Vé Cafe Không Cầm Điện Thoại", desc: "Một buổi ngồi tám chuyện tử tế, đứa nào lướt điện thoại trước trả tiền nước." },
+            { tier: "SR", title: "Bùa Hết Ế Khẩn Cấp", desc: "Phát huy tác dụng ngay sau khi mày chịu rời giường và bước ra khỏi nhà." },
+            { tier: "SR", title: "Voucher 1 Ly Trà Sữa (tự trả)", desc: "Tao tài trợ 100% tinh thần, còn ví tiền thì mày tự xử nhé." },
+            { tier: "R", title: "Phiếu Miễn Bị Khịa 24h", desc: "Áp dụng duy nhất từ 00:00 đến 23:59 Mùng 1. Sau đó mọi chuyện đâu lại vào đấy." },
+            { tier: "R", title: "Bùa Ăn Tết Không Bị Nhắc", desc: "Kháng sát thương nhẹ trước câu hỏi \"lương bao nhiêu, bao giờ lấy vợ/chồng?\"." }
+          ],
+          wheel: {
+            // Slice 1 is spin-1 target (f=0.94 => just 2.7° past slice 2 jackpot!), slice 7 is spin-2 charm
+            slices: [
+              { label: "500K", color: "#dc2626" },
+              { label: "1000\nlời chúc", color: "#f59e0b" },
+              { label: "1 Triệu", color: "#b91c1c" },
+              { label: "Lần sau\nnha", color: "#ea580c" },
+              { label: "Vàng\n9999", color: "#ca8a04" },
+              { label: "Trà sữa\nfree", color: "#991b1b" },
+              { label: "iPhone\n18", color: "#d97706" },
+              { label: "Bùa\nđại phát", color: "#7f1d1d" }
+            ],
+            spin1Msg: "Ối suýt trúng <strong>1 Triệu</strong> rồi mày ơi! Chỉ lệch đúng 1 milimet thôi. Nhận tạm <strong>1000 lời chúc</strong> rồi quay thêm lượt vớt vát nhé!",
+            spin2Title: "Bùa Đại Phát 2027",
+            spin2Msg: "Nhân phẩm cũng không tệ đâu! Mở khoá <strong>Bùa Đại Phát 2027</strong>: cả năm tiền vô như nước, nợ cũ bay màu, kèo nào cũng đông đủ!"
+          },
+          billLines: [
+            ["Số lần hẹn \"để hôm khác\"", "18 lần"],
+            ["Tốc độ seen không rep", "0.2 giây"],
+            ["Đóng góp tiếng cười", "Quá tải"],
+            ["Tiền lì xì nợ nhau", "Hoà nhé"]
+          ],
+          billTotal: "1 CÁI ĐẬP TAY & MÃI LÀ BẠN",
+          stamp: "CHỐT KÈO 2027",
+          wish: "Đùa thế thôi chứ cảm ơn mày vì năm 2026 luôn có mặt lúc tao vui lẫn lúc bí. Chúc mày năm 2027 thật nhiều sức khỏe, tiền đầy túi, công việc hanh thông, bớt áp lực và sớm chốt được mọi mục tiêu đang ấp ủ. Happy New Year!",
+          qrTroll: "Ê tưởng ăn được tiền của tao dễ thế à? Lì xì tinh thần 999.999.999đ đã chuyển vào tâm trí mày rồi nhé. Rút ví mời tao cafe trước đi!",
+          fireworkKind: "classic"
+        },
+
+        em: {
+          label: "Em",
+          defaultTo: "em",
+          introFallback: "Em yêu quý",
+          errorText: "Cảnh báo: Phát hiện đối tượng hay xin lì xì và né rửa bát vượt mức cho phép!",
+          errorBtn: "Ngoan đi rồi anh cho vào →",
+          question: "Cam kết năm 2027 ngoan hơn, nghe lời anh và chịu khó phụ việc nhà nhé?",
+          yesText: "Dạ em hứa 🫡",
+          noText: "Không chịu đâu",
+          dodges: [
+            "Á à, dám bấm Không với anh à?",
+            "Rút lại phong bì bây giờ nha!",
+            "Cơ hội nhận lì xì đang tụt dần đó em!",
+            "Ngoan 1 năm đi, có quà ngon!",
+            "Nút Không này anh tháo dây rồi, khỏi bấm.",
+            "Hết chạy rồi nhé, dạ mau đi!"
+          ],
+          dodgeEmojis: ["😎", "🤨", "💸", "😤", "🫣", "😌", "🎉"],
+          boxes: [
+            { tier: "SSR", title: "Thẻ Miễn Rửa Bát Mùng 1", desc: "Xuất trình thẻ này để thoát đúng 1 ca rửa bát trong Tết. (Cấm dùng liên tiếp 2 bữa!)" },
+            { tier: "SSR", title: "Voucher Trà Sữa / Ăn Vặt", desc: "Chụp màn hình gửi cho anh để được duyệt 1 ly size L (hoặc món tương đương)." },
+            { tier: "SR", title: "Quyền Ngủ Nướng Hợp Pháp", desc: "Được phép ngủ thêm không bị anh gọi dậy — áp dụng 1 buổi sáng đầu năm." },
+            { tier: "SR", title: "Bùa Học Hành / Công Việc Đỉnh", desc: "Năm 2027 thi đâu đỗ đó, làm gì thuận lợi nấy, gặp toàn người tốt." },
+            { tier: "R", title: "Quyền Chọn Quán Ăn 1 Lần", desc: "Cả nhà đi ăn đâu do em chốt đơn, anh không ý kiến." },
+            { tier: "R", title: "1000 Lời Khen Miễn Phí", desc: "Đầu năm anh tặng tạm, còn lại cả năm ngoan thì tự gia hạn thêm!" }
+          ],
+          wheel: {
+            slices: [
+              { label: "Búng\ntrán", color: "#9a3412" },
+              { label: "1000\nlời chúc", color: "#f59e0b" },
+              { label: "500K", color: "#dc2626" },
+              { label: "200K", color: "#ea580c" },
+              { label: "1 Triệu", color: "#b91c1c" },
+              { label: "Trà sữa\nfree", color: "#d97706" },
+              { label: "Nghìn\nlẻ", color: "#7c2d12" },
+              { label: "Bùa\nđại phát", color: "#991b1b" }
+            ],
+            spin1Msg: "Ui da, cách tờ <strong>500K</strong> đúng sợi tóc! Nhận tạm <strong>1000 lời chúc</strong> từ anh đi, bấm quay lại lần 2 cho gỡ gạc nè!",
+            spin2Title: "Bùa Đại Phát 2027",
+            spin2Msg: "Đấy, ngoan là trời thương! Mở khoá <strong>Bùa Đại Phát 2027</strong>: cả năm vui vẻ, bớt mệt mỏi, đi đâu cũng gặp may mắn!"
+          },
+          billLines: [
+            ["Số lần xin thêm đồ ăn / tiền", "Không đếm xuể"],
+            ["Độ bướng bỉnh", "8.5 / 10"],
+            ["Độ đáng yêu", "100 / 10"],
+            ["Số lần anh trêu", "Hơi nhiều"]
+          ],
+          billTotal: "1 NỤ CƯỜI THẬT TƯƠI",
+          stamp: "DUYỆT NGOAN 2027",
+          wish: "Tết nào anh cũng hay trêu, nhưng thật ra anh luôn thương và tự hào về em lắm. Chúc em năm 2027 thật nhiều sức khỏe, luôn vui vẻ, học hành/công việc hanh thông và bớt áp lực. Có chuyện gì khó cứ ới anh nhé! Happy New Year!",
+          qrTroll: "Bắt quả tang nhanh tay nhận lì xì nha! Chụp màn hình thẻ Túi Mù / Hóa Đơn gửi anh để anh duyệt thưởng Tết sau nha!",
+          fireworkKind: "classic"
+        },
+
+        ny: {
+          label: "Người yêu",
+          defaultTo: "em yêu",
+          introFallback: "Em yêu",
+          errorText: "Cảnh báo hệ thống: Phát hiện mức độ dễ thương vượt giới hạn máy chủ 2027!",
+          errorBtn: "Quét tim xong rồi, vào nhận quà đi em →",
+          question: "Xác nhận năm 2027 yêu anh nhiều hơn, không dỗi quá 5 phút và bớt nói \"ăn gì cũng được\" nhé?",
+          yesText: "Đồng ý, thương anh nhất ❤️",
+          noText: "Không thèm",
+          dodges: [
+            "Ô kìa, tay trượt đúng không em?",
+            "Thật luôn đó hả? Anh dỗi bây giờ nha!",
+            "Nút \"Không\" bị anh khoá bằng ổ khoá trái tim rồi.",
+            "Bấm Đồng ý để nhận vé ôm vô hạn 2027!",
+            "Thôi đừng chạy nữa, anh vẫn giữ em lại thôi.",
+            "Hết lựa chọn khác rồi em ơi, yêu đi thôi!"
+          ],
+          dodgeEmojis: ["🥰", "🥺", "💗", "😤", "🫶", "💞", "💖"],
+          boxes: [
+            { tier: "SSR", title: "Vé Ôm Vô Hạn 2027", desc: "Không giới hạn số lần, dùng mọi lúc mọi nơi, không bao giờ hết hạn." },
+            { tier: "SSR", title: "Đặc Quyền Chọn Quán Ăn", desc: "Em thích ăn gì anh chiều món đó, tuyệt đối không hỏi lại câu \"có chắc không?\"." },
+            { tier: "SR", title: "Thẻ Làm Hoà Trong 5 Phút", desc: "Bất kể ai sai, anh chủ động dỗ em trước 100%." },
+            { tier: "SR", title: "Voucher Hẹn Hò 1 Ngày", desc: "Một buổi đi chơi / ăn ngon / lượn phố theo đúng lịch trình em chọn." },
+            { tier: "R", title: "1000 Cái Xoa Đầu / Hôn Trán", desc: "Gặp trực tiếp là thanh toán đủ, ở xa thì tạm quy đổi online trước nha." },
+            { tier: "R", title: "Bùa Đẹp Gấp Đôi 2027", desc: "Vốn đã xinh lắm rồi nhưng năm mới còn rạng rỡ, vui tươi hơn gấp bội." }
+          ],
+          wheel: {
+            slices: [
+              { label: "500K", color: "#9f1239" },
+              { label: "1 cái\nôm", color: "#f43f5e" },
+              { label: "Đi\nĐà Lạt", color: "#881337" },
+              { label: "Nhẫn\nKC", color: "#be185d" },
+              { label: "Trà sữa\ncả năm", color: "#db2777" },
+              { label: "Thương\ngấp đôi", color: "#9d174d" },
+              { label: "1000\nlời chúc", color: "#e11d48" },
+              { label: "Bùa\nhạnh phúc", color: "#701a38" }
+            ],
+            spin1Msg: "Suýt trúng chuyến <strong>Đà Lạt</strong> rồi công chúa ơi! Tạm nhận <strong>1 cái ôm thật chặt</strong> từ anh rồi quay thêm lượt nữa nhé!",
+            spin2Title: "Bùa Hạnh Phúc 2027",
+            spin2Msg: "Chuẩn bài luôn! Mở khoá <strong>Bùa Hạnh Phúc 2027</strong>: cả năm hai đứa bên nhau bình an, ít cãi vã, đi đâu cũng vui!"
+          },
+          billLines: [
+            ["Số lần nhớ em trong năm", "Tràn bộ nhớ"],
+            ["Số lần hỏi \"ăn gì đây?\"", "365 lần"],
+            ["Mức độ chịu đựng anh", "Tuyệt đối"],
+            ["Độ xinh trong mắt anh", "Không giới hạn"]
+          ],
+          billTotal: "VÔ GIÁ (đã trả bằng trái tim)",
+          stamp: "MÃI YÊU 2027",
+          wish: "Cảm ơn em đã đồng hành cùng anh suốt năm 2026 với đủ mọi vui buồn. Chúc năm 2027 của em luôn bình an, khỏe mạnh, rạng rỡ và ít áp lực hơn. Anh mong hai đứa sẽ còn nhiều cái Tết vui vẻ bên nhau như thế này nữa. Yêu em! Happy New Year!",
+          qrTroll: "Mã QR này không chuyển tiền đâu — nó chỉ xác nhận em vừa nhận trọn trái tim anh năm 2027 (kèm 1 cái hẹn đi ăn ngon do em chọn)!",
+          fireworkKind: "hearts"
+        },
+
+        mm: {
+          label: "Mập mờ",
+          defaultTo: "em",
+          introFallback: "Người đặc biệt",
+          errorText: "Lỗi 99.9%: Hệ thống chưa phân loại được hai đứa là \"bạn thân\" hay \"người yêu\"...",
+          errorBtn: "Thôi khỏi phân loại, vào đi em →",
+          question: "Hỏi nhẹ đầu năm: 2027 mình giữ nguyên trạng thái \"trên tình bạn dưới tình yêu\", hay nâng cấp lên bản chính thức luôn nhỉ?",
+          yesText: "Nâng cấp thử đi 😉",
+          noText: "Để bạn bè thôi",
+          dodges: [
+            "Ơ kìa, từ chối nhanh thế?",
+            "Năm mới rồi, ai lại để \"đang cập nhật\" mãi.",
+            "Nút \"bạn bè\" hình như bị... hỏng rồi em ơi.",
+            "Thôi bấm thử đi, chưa ký hợp đồng ràng buộc đâu mà lo!",
+            "Vũ trụ đang ra tín hiệu hơi rõ rồi đấy nhé.",
+            "Rồi xong, nút \"bạn bè\" tự rút lui luôn rồi!"
+          ],
+          dodgeEmojis: ["😉", "🤔", "✨", "😌", "🛸", "💜", "🥰"],
+          boxes: [
+            { tier: "SSR", title: "Thẻ Hỏi Thăm Hợp Pháp", desc: "Từ 2027 được quyền nhắn \"ăn cơm chưa / ngủ chưa\" mà không cần viện cớ." },
+            { tier: "SSR", title: "Voucher 1 Buổi Đi Chơi Riêng", desc: "Không cần lý do sinh nhật hay rảnh tình cờ — thích là rủ đi luôn." },
+            { tier: "SR", title: "Phiếu \"Không Seen Để Đó\"", desc: "Áp dụng cả hai chiều; rep chậm phải có lý do đáng yêu bù lại." },
+            { tier: "SR", title: "Bùa Hết Ngại Đầu Năm", desc: "Mở khoá chế độ nói chuyện tự nhiên hơn 200%, bớt soạn đi xoá lại." },
+            { tier: "R", title: "Thẻ Cười Mỉm Đọc Tin Nhắn", desc: "Tác dụng phụ: hay bất giác check điện thoại lúc 11h đêm." },
+            { tier: "R", title: "Slot Ưu Tiên Số 1 Năm 2027", desc: "Chưa chốt đơn nhưng tạm giữ chỗ hàng đầu trong danh sách của anh." }
+          ],
+          wheel: {
+            slices: [
+              { label: "Bạn thân\nmãi mãi", color: "#4c1d95" },
+              { label: "1 buổi\ncafe", color: "#c026d3" },
+              { label: "Chốt đơn\nNY", color: "#6d28d9" },
+              { label: "500K", color: "#9d174d" },
+              { label: "1000\nlời chúc", color: "#7e22ce" },
+              { label: "Đi xem\nphim", color: "#be185d" },
+              { label: "Lần sau\nnha", color: "#581c87" },
+              { label: "Tín hiệu\nvũ trụ", color: "#a21caf" }
+            ],
+            spin1Msg: "Ôi cách ô <strong>Chốt đơn NY</strong> đúng một sợi tóc! Thôi nhận tạm <strong>1 buổi cafe riêng</strong> với anh trước rồi quay tiếp nhé!",
+            spin2Title: "Tín Hiệu Vũ Trụ 2027",
+            spin2Msg: "Vũ trụ chốt rồi! Mở khoá <strong>Tín Hiệu Vũ Trụ 2027</strong>: năm mới hy vọng hai đứa bớt mập mờ, rõ ràng hơn và luôn vui khi nhắn tin cho nhau!"
+          },
+          billLines: [
+            ["Trạng thái mối quan hệ", "Đang tải... 99%"],
+            ["Số tin nhắn soạn rồi xoá", "Nhiều không nhớ"],
+            ["Độ nhớ nhau trong ngày", "Hơi cao bất thường"],
+            ["Danh xưng chính thức", "Chưa cập nhật"]
+          ],
+          billTotal: "1 CÁI HẸN ĐẦU NĂM",
+          stamp: "ĐANG CẬP NHẬT",
+          wish: "Năm 2026 có một điều rất vui là gặp và nói chuyện với em nhiều hơn anh nghĩ. Chúc em năm 2027 luôn khỏe mạnh, bình an, vui vẻ và mọi điều mong ước đều thuận lợi. Nếu rảnh thì đầu năm cho anh xin một buổi cafe… còn chuyện nâng cấp mối quan hệ thì để em từ từ suy nghĩ nhé! Happy New Year!",
+          qrTroll: "Lì xì không chuyển vào tài khoản đâu — chuyển thẳng vào lịch hẹn đầu năm nha. Rảnh hôm nào thì nhắn anh một câu \"duyệt\", để anh lên lịch liền!",
+          fireworkKind: "sparkles"
+        }
+      };
+
+      /* =====================================================================
+       * 2. URL PARAMS & UTF-8 SAFE BASE64URL CODEC
+       * ===================================================================== */
+      function b64urlEncode(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      }
+
+      function b64urlDecode(str) {
+        let s = str.replace(/-/g, "+").replace(/_/g, "/");
+        while (s.length % 4) s += "=";
+        const bin = atob(s);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function sanitizeImgUrl(raw) {
+        const v = String(raw || "").trim();
+        if (!v) return "";
+        if (/^https?:\/\//i.test(v)) return v;
+        if (/^[a-zA-Z0-9._\-\/]+$/.test(v) && !v.includes("..")) return v;
+        return "";
+      }
+
+      function parseState() {
+        const q = new URLSearchParams(window.location.search);
+        const isBuilder = q.get("tao") === "1";
+        const qrDirect = q.get("qrview") === "1";
+
+        let packed = null;
+        const rawD = q.get("d") || (window.location.hash.startsWith("#d=") ? window.location.hash.slice(3) : "");
+        if (rawD) {
+          try {
+            packed = JSON.parse(b64urlDecode(rawD));
+          } catch (_) {
+            packed = null;
+          }
+        }
+
+        const pick = (shortKey, longKey, fallback) => {
+          if (packed && packed[shortKey] != null && packed[shortKey] !== "") return String(packed[shortKey]);
+          const val = q.get(longKey);
+          return val != null && val !== "" ? val : fallback;
+        };
+
+        let mode = pick("m", "mode", "ban");
+        if (!MODES[mode]) mode = "ban";
+
+        let game = pick("g", "game", "tuimu");
+        if (game !== "tuimu" && game !== "vongquay") game = "tuimu";
+
+        let qrMode = pick("q", "qr", "troll");
+        if (qrMode !== "troll" && qrMode !== "real" && qrMode !== "off") qrMode = "troll";
+
+        const qrImg = sanitizeImgUrl(pick("i", "qrimg", "qr.png")) || "qr.png";
+        const to = pick("t", "to", "").trim().slice(0, 40);
+        const from = pick("f", "from", "").trim().slice(0, 32);
+        const wish = pick("w", "wish", "").trim().slice(0, 420);
+
+        return { isBuilder, qrDirect, mode, game, qrMode, qrImg, to, from, wish };
+      }
+
+      const APP = parseState();
+      const MODE = MODES[APP.mode];
+      document.body.dataset.mode = APP.mode;
+
+      /* =====================================================================
+       * 3. WEB AUDIO SYNTH (0KB external audio)
+       * ===================================================================== */
+      let audioCtx = null;
+      let muted = false;
+      try { muted = localStorage.getItem("hny2027_muted") === "1"; } catch (_) {}
+
+      const audioToggle = document.getElementById("audioToggle");
+      function syncAudioBtn() {
+        audioToggle.textContent = muted ? "🔇" : "🔊";
+        audioToggle.classList.toggle("is-muted", muted);
+      }
+      syncAudioBtn();
+
+      function ensureAudio() {
+        if (muted) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      audioToggle.addEventListener("click", () => {
+        muted = !muted;
+        try { localStorage.setItem("hny2027_muted", muted ? "1" : "0"); } catch (_) {}
+        syncAudioBtn();
+        if (!muted) sfx("tick", 0.5);
+      });
+
+      function tone(freq, dur, type = "sine", gainVal = 0.08, endFreq = null, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      function noiseBurst(dur = 0.08, gainVal = 0.06, highpass = 900) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const len = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "highpass";
+        filter.frequency.value = highpass;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(gainVal, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(ctx.destination);
+        src.start(now);
+      }
+
+      function sfx(name, arg = 0) {
+        if (muted) return;
+        switch (name) {
+          case "tick": tone(360 + arg * 360, 0.07, "sine", 0.045); break;
+          case "error":
+            tone(300, 0.14, "sawtooth", 0.055, 210, 0);
+            tone(220, 0.22, "sawtooth", 0.055, 140, 0.16);
+            break;
+          case "boing": tone(280, 0.16, "triangle", 0.085, 590); break;
+          case "rip": noiseBurst(0.22, 0.09, 1200); break;
+          case "wheelTick": tone(780, 0.032, "square", 0.03, 520); break;
+          case "print": noiseBurst(0.035, 0.025, 2200); break;
+          case "pop":
+            tone(190, 0.12, "sine", 0.04, 65);
+            noiseBurst(0.14, 0.032, 600);
+            break;
+          case "win":
+            tone(523.25, 0.18, "triangle", 0.08, null, 0);
+            tone(659.25, 0.18, "triangle", 0.08, null, 0.09);
+            tone(783.99, 0.24, "triangle", 0.085, null, 0.18);
+            tone(1046.5, 0.38, "sine", 0.075, null, 0.27);
+            break;
+        }
+      }
+
+      /* =====================================================================
+       * 4. BACKGROUND CANVAS: EMBERS, CONFETTI & FIREWORKS
+       * ===================================================================== */
+      const fxCanvas = document.getElementById("fxCanvas");
+      const fctx = fxCanvas.getContext("2d");
+      let fwW = 0, fwH = 0, fxMode = "embers";
+      let embers = [], particles = [], floaters = [], fwTimer = null;
+
+      function resizeFx() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        fwW = window.innerWidth;
+        fwH = window.innerHeight;
+        fxCanvas.width = Math.floor(fwW * dpr);
+        fxCanvas.height = Math.floor(fwH * dpr);
+        fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!embers.length) {
+          for (let i = 0; i < 36; i++) {
+            embers.push({
+              x: Math.random() * fwW,
+              y: Math.random() * fwH,
+              r: Math.random() * 2.2 + 0.8,
+              vy: Math.random() * 0.45 + 0.15,
+              vx: (Math.random() - 0.5) * 0.25,
+              a: Math.random() * 0.55 + 0.18
+            });
+          }
+        }
+      }
+      resizeFx();
+      window.addEventListener("resize", resizeFx);
+
+      const PALETTES = {
+        classic: ["#ffd166", "#ff5e78", "#5eead4", "#fff3b0", "#fb923c"],
+        hearts: ["#f9a8d4", "#fb7185", "#fde68a", "#fff1f2", "#f472b6"],
+        sparkles: ["#e9d5ff", "#fde68a", "#f9a8d4", "#c4b5fd", "#ffffff"]
+      };
+
+      function burstConfetti(cx = fwW / 2, cy = fwH / 2, count = 48) {
+        const cols = PALETTES[MODE.fireworkKind] || PALETTES.classic;
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = Math.random() * 7 + 2.5;
+          particles.push({
+            x: cx, y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 2.4,
+            size: Math.random() * 6 + 4,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.28,
+            alpha: 1,
+            decay: Math.random() * 0.012 + 0.01,
+            gravity: 0.14,
+            color: cols[Math.floor(Math.random() * cols.length)],
+            shape: "rect"
+          });
+        }
+      }
+
+      function launchFirework(x, y, playSound = true) {
+        const cols = PALETTES[MODE.fireworkKind] || PALETTES.classic;
+        const baseColor = cols[Math.floor(Math.random() * cols.length)];
+        const isHeart = MODE.fireworkKind === "hearts" && Math.random() < 0.55;
+        const count = isHeart ? 42 : 48;
+
+        for (let i = 0; i < count; i++) {
+          let vx, vy;
+          if (isHeart) {
+            const t = (i / count) * Math.PI * 2;
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            const s = 0.24 + Math.random() * 0.05;
+            vx = hx * s;
+            vy = hy * s;
+          } else {
+            const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+            const spd = Math.random() * 4.4 + 1.8;
+            vx = Math.cos(ang) * spd;
+            vy = Math.sin(ang) * spd;
+          }
+          particles.push({
+            x, y, vx, vy,
+            size: isHeart ? 2.8 : Math.random() * 2.4 + 1.6,
+            alpha: 1,
+            decay: Math.random() * 0.012 + 0.011,
+            gravity: 0.055,
+            drag: 0.965,
+            color: Math.random() < 0.72 ? baseColor : cols[Math.floor(Math.random() * cols.length)],
+            shape: "dot"
+          });
+        }
+        if (playSound) sfx("pop");
+      }
+
+      function startFireworks() {
+        fxMode = "fireworks";
+        if (fwTimer) return;
+        launchFirework(fwW * 0.28, fwH * 0.24, false);
+        setTimeout(() => launchFirework(fwW * 0.72, fwH * 0.2, false), 320);
+        setTimeout(() => launchFirework(fwW * 0.5, fwH * 0.16, false), 650);
+        fwTimer = setInterval(() => {
+          if (document.hidden || fxMode !== "fireworks") return;
+          launchFirework(fwW * (0.15 + Math.random() * 0.7), fwH * (0.12 + Math.random() * 0.34), Math.random() < 0.45);
+          if ((MODE.fireworkKind === "hearts" || MODE.fireworkKind === "sparkles") && floaters.length < 18) {
+            floaters.push({
+              x: Math.random() * fwW,
+              y: fwH + 20,
+              vy: Math.random() * 0.9 + 0.55,
+              vx: (Math.random() - 0.5) * 0.45,
+              size: Math.random() * 10 + 11,
+              alpha: Math.random() * 0.45 + 0.3,
+              glyph: MODE.fireworkKind === "hearts" ? "♥" : "✦"
+            });
+          }
+        }, 1250);
+      }
+
+      function fxLoop() {
+        fctx.clearRect(0, 0, fwW, fwH);
+
+        if (fxMode === "embers") {
+          for (const e of embers) {
+            e.y -= e.vy;
+            e.x += e.vx;
+            if (e.y < -10) { e.y = fwH + 10; e.x = Math.random() * fwW; }
+            if (e.x < -10) e.x = fwW + 10;
+            if (e.x > fwW + 10) e.x = -10;
+            fctx.fillStyle = `rgba(245, 197, 99, ${e.a})`;
+            fctx.beginPath();
+            fctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+            fctx.fill();
+          }
+        }
+
+        for (let i = floaters.length - 1; i >= 0; i--) {
+          const fl = floaters[i];
+          fl.y -= fl.vy;
+          fl.x += fl.vx;
+          fctx.save();
+          fctx.globalAlpha = fl.alpha;
+          fctx.fillStyle = MODE.fireworkKind === "hearts" ? "#fda4af" : "#f5d0fe";
+          fctx.font = `${fl.size}px sans-serif`;
+          fctx.fillText(fl.glyph, fl.x, fl.y);
+          fctx.restore();
+          if (fl.y < -30) floaters.splice(i, 1);
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          if (p.drag) { p.vx *= p.drag; p.vy *= p.drag; }
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+          fctx.save();
+          fctx.globalAlpha = p.alpha;
+          fctx.fillStyle = p.color;
+          if (p.shape === "rect") {
+            p.rot += p.vr;
+            fctx.translate(p.x, p.y);
+            fctx.rotate(p.rot);
+            fctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          } else {
+            fctx.beginPath();
+            fctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            fctx.fill();
+          }
+          fctx.restore();
+        }
+        requestAnimationFrame(fxLoop);
+      }
+      requestAnimationFrame(fxLoop);
+
+      /* =====================================================================
+       * 5. TINY PURE-JS QR CODE GENERATOR (Byte mode, ECC-L, Version 1..6)
+       *    So QR Troll is ACTUALLY scannable by any phone camera!
+       * ===================================================================== */
+      const QR = (() => {
+        const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          EXP[i] = x; LOG[x] = i;
+          x <<= 1; if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+        const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+
+        function rsGen(deg) {
+          let p = [1];
+          for (let i = 0; i < deg; i++) {
+            const np = new Array(p.length + 1).fill(0);
+            for (let j = 0; j < p.length; j++) {
+              np[j] ^= p[j];
+              np[j + 1] ^= mul(p[j], EXP[i]);
+            }
+            p = np;
+          }
+          return p;
+        }
+
+        function rsRem(data, ecLen) {
+          const gen = rsGen(ecLen);
+          const buf = data.concat(new Array(ecLen).fill(0));
+          for (let i = 0; i < data.length; i++) {
+            const c = buf[i];
+            if (c) for (let j = 1; j < gen.length; j++) buf[i + j] ^= mul(gen[j], c);
+          }
+          return buf.slice(data.length);
+        }
+
+        // ECC-L tables for Versions 1..6 (single block up to V5; V6 has 2 blocks)
+        const SPECS = {
+          1: { size: 21, dataBytes: 19, ecBytes: 7, blocks: 1, align: [] },
+          2: { size: 25, dataBytes: 34, ecBytes: 10, blocks: 1, align: [6, 18] },
+          3: { size: 29, dataBytes: 55, ecBytes: 15, blocks: 1, align: [6, 22] },
+          4: { size: 33, dataBytes: 80, ecBytes: 20, blocks: 1, align: [6, 26] },
+          5: { size: 37, dataBytes: 108, ecBytes: 26, blocks: 1, align: [6, 30] },
+          6: { size: 41, dataBytes: 136, ecBytes: 18, blocks: 2, align: [6, 34] }
+        };
+
+        // Format info strings for ECC-L (01) + masks 0..7 (already XORed with 101010000010010)
+        const FORMAT_L = [
+          0x77c4, 0x72f3, 0x7daa, 0x789d,
+          0x662f, 0x6318, 0x6c41, 0x6976
+        ];
+
+        function encode(text) {
+          const bytes = Array.from(new TextEncoder().encode(text));
+          let ver = 1;
+          while (ver <= 6 && bytes.length + 2 > SPECS[ver].dataBytes) ver++;
+          if (ver > 6) {
+            bytes.length = SPECS[6].dataBytes - 2;
+            ver = 6;
+          }
+          const sp = SPECS[ver];
+          const bits = [];
+          const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+          push(0b0100, 4); // byte mode
+          push(bytes.length, 8);
+          for (const b of bytes) push(b, 8);
+          const capBits = sp.dataBytes * 8;
+          push(0, Math.min(4, capBits - bits.length));
+          while (bits.length % 8) bits.push(0);
+          const data = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let v = 0;
+            for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+            data.push(v);
+          }
+          const pads = [0xec, 0x11];
+          let pi = 0;
+          while (data.length < sp.dataBytes) data.push(pads[pi++ % 2]);
+
+          // Build interleaved codewords
+          const perBlock = sp.dataBytes / sp.blocks;
+          const dBlocks = [], eBlocks = [];
+          for (let b = 0; b < sp.blocks; b++) {
+            const slice = data.slice(b * perBlock, (b + 1) * perBlock);
+            dBlocks.push(slice);
+            eBlocks.push(rsRem(slice, sp.ecBytes));
+          }
+          const code = [];
+          for (let i = 0; i < perBlock; i++) for (let b = 0; b < sp.blocks; b++) code.push(dBlocks[b][i]);
+          for (let i = 0; i < sp.ecBytes; i++) for (let b = 0; b < sp.blocks; b++) code.push(eBlocks[b][i]);
+
+          const N = sp.size;
+          const mod = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+          const isFn = Array.from({ length: N }, () => new Uint8Array(N));
+
+          const setFn = (r, c, v) => {
+            if (r < 0 || c < 0 || r >= N || c >= N) return;
+            mod[r][c] = v ? 1 : 0;
+            isFn[r][c] = 1;
+          };
+
+          const drawFinder = (r0, c0) => {
+            for (let dr = -1; dr <= 7; dr++) {
+              for (let dc = -1; dc <= 7; dc++) {
+                const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                const onEdge = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+                const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                setFn(r0 + dr, c0 + dc, inOuter && (onEdge || inCore));
+              }
+            }
+          };
+
+          drawFinder(0, 0);
+          drawFinder(0, N - 7);
+          drawFinder(N - 7, 0);
+
+          for (let i = 8; i < N - 8; i++) {
+            setFn(6, i, i % 2 === 0);
+            setFn(i, 6, i % 2 === 0);
+          }
+
+          if (sp.align.length) {
+            for (const ar of sp.align) {
+              for (const ac of sp.align) {
+                if (isFn[ar][ac]) continue;
+                for (let dr = -2; dr <= 2; dr++) {
+                  for (let dc = -2; dc <= 2; dc++) {
+                    setFn(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+                  }
+                }
+              }
+            }
+          }
+
+          setFn(4 * ver + 9, 8, 1); // dark module
+
+          // Reserve format info cells
+          for (let i = 0; i <= 8; i++) {
+            if (!isFn[8][i]) setFn(8, i, 0);
+            if (!isFn[i][8]) setFn(i, 8, 0);
+          }
+          for (let i = 0; i < 8; i++) setFn(8, N - 1 - i, 0);
+          for (let i = 0; i < 7; i++) setFn(N - 1 - i, 8, 0);
+
+          // Place data bits in zig-zag
+          let bitIdx = 0;
+          const totalBits = code.length * 8;
+          let dir = -1;
+          for (let c = N - 1; c > 0; c -= 2) {
+            if (c === 6) c--;
+            for (let i = 0; i < N; i++) {
+              const r = dir === -1 ? N - 1 - i : i;
+              for (let dc = 0; dc < 2; dc++) {
+                const cc = c - dc;
+                if (isFn[r][cc]) continue;
+                let bit = 0;
+                if (bitIdx < totalBits) {
+                  bit = (code[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                  bitIdx++;
+                }
+                mod[r][cc] = bit;
+              }
+            }
+            dir = -dir;
+          }
+
+          // Mask 0 check & simple best mask selection (0..7)
+          const maskFn = (m, r, c) => {
+            switch (m) {
+              case 0: return (r + c) % 2 === 0;
+              case 1: return r % 2 === 0;
+              case 2: return c % 3 === 0;
+              case 3: return (r + c) % 3 === 0;
+              case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+              case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+              case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+              default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+            }
+          };
+
+          const writeFormat = (grid, m) => {
+            const fmt = FORMAT_L[m];
+            const bit = (k) => (fmt >> k) & 1;
+            const c1 = [0, 1, 2, 3, 4, 5, 7, 8, 8, 8, 8, 8, 8, 8, 8];
+            const r1 = [8, 8, 8, 8, 8, 8, 8, 8, 7, 5, 4, 3, 2, 1, 0];
+            for (let k = 0; k < 15; k++) grid[r1[k]][c1[k]] = bit(14 - k);
+            for (let k = 0; k < 7; k++) grid[N - 1 - k][8] = bit(14 - k);
+            for (let k = 7; k < 15; k++) grid[8][N - 15 + k] = bit(14 - k);
+          };
+
+          const penalty = (grid) => {
+            let score = 0;
+            for (let r = 0; r < N; r++) {
+              let run = 1;
+              for (let c = 1; c < N; c++) {
+                if (grid[r][c] === grid[r][c - 1]) run++;
+                else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+              }
+              if (run >= 5) score += 3 + (run - 5);
+            }
+            for (let c = 0; c < N; c++) {
+              let run = 1;
+              for (let r = 1; r < N; r++) {
+                if (grid[r][c] === grid[r - 1][c]) run++;
+                else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+              }
+              if (run >= 5) score += 3 + (run - 5);
+            }
+            return score;
+          };
+
+          let bestGrid = null, bestScore = Infinity;
+          for (let m = 0; m < 8; m++) {
+            const g = mod.map((row, r) => row.map((v, c) => (isFn[r][c] ? v : v ^ (maskFn(m, r, c) ? 1 : 0))));
+            writeFormat(g, m);
+            const sc = penalty(g);
+            if (sc < bestScore) { bestScore = sc; bestGrid = g; }
+          }
+          return bestGrid;
+        }
+
+        function toSvg(text, fg = "#1e0c14") {
+          const grid = encode(text);
+          const N = grid.length;
+          const q = 3;
+          const total = N + q * 2;
+          let d = "";
+          for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
+              if (grid[r][c]) d += `M${c + q},${r + q}h1v1h-1z`;
+            }
+          }
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="Mã QR"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${d}" fill="${fg}"/></svg>`;
+        }
+
+        return { toSvg };
+      })();
+
+      /* =====================================================================
+       * 6. UI HELPERS & MODAL / TOAST
+       * ===================================================================== */
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalContent = document.getElementById("modalContent");
+      const modalClose = document.getElementById("modalClose");
+      let onModalCloseCb = null;
+
+      function openModal(html, { closeable = true, onClose = null } = {}) {
+        modalContent.innerHTML = html;
+        modalClose.classList.toggle("hidden", !closeable);
+        onModalCloseCb = onClose;
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+        if (onModalCloseCb) {
+          const fn = onModalCloseCb;
+          onModalCloseCb = null;
+          fn();
+        }
+      }
+
+      modalClose.addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop && !modalClose.classList.contains("hidden")) closeModal();
+      });
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        })[ch]);
+      }
+
+      function showScreen(id, stageName) {
+        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        if (stageName) document.body.dataset.stage = stageName;
+        // Restore runaway button back into its container when leaving contract
+        const btnNo = document.getElementById("btnNo");
+        const actions = document.querySelector(".contract-actions");
+        if (id !== "screen-contract" && btnNo && actions) {
+          if (btnNo.parentNode !== actions) actions.appendChild(btnNo);
+          btnNo.classList.remove("is-floating", "is-gone");
+          btnNo.style.left = "";
+          btnNo.style.top = "";
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* =====================================================================
+       * 7. BUILDER MODE (?tao=1)
+       * ===================================================================== */
+      if (APP.isBuilder) {
+        initBuilder();
+        return;
+      }
+
+      function initBuilder() {
+        document.getElementById("audioToggle").classList.add("hidden");
+        showScreen("screen-builder", "intro");
+        const state = { m: "ban", g: "tuimu", q: "troll" };
+
+        const wireSeg = (id, key, onChange) => {
+          const grp = document.getElementById(id);
+          grp.addEventListener("click", (e) => {
+            const btn = e.target.closest(".seg-btn");
+            if (!btn) return;
+            grp.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            state[key] = btn.dataset.val;
+            if (onChange) onChange(state[key]);
+            renderLink();
+          });
+        };
+
+        const bTo = document.getElementById("bTo");
+        const bFrom = document.getElementById("bFrom");
+        const bWish = document.getElementById("bWish");
+        const bQrImg = document.getElementById("bQrImg");
+        const bQrImgField = document.getElementById("bQrImgField");
+        const bHide = document.getElementById("bHide");
+        const bLinkOut = document.getElementById("bLinkOut");
+
+        const syncPlaceholders = () => {
+          bWish.placeholder = MODES[state.m].wish;
+        };
+        syncPlaceholders();
+
+        wireSeg("bModeGroup", "m", syncPlaceholders);
+        wireSeg("bGameGroup", "g");
+        wireSeg("bQrGroup", "q", (val) => {
+          bQrImgField.classList.toggle("hidden", val !== "real");
+        });
+
+        [bTo, bFrom, bWish, bQrImg, bHide].forEach((el) => {
+          el.addEventListener("input", renderLink);
+          el.addEventListener("change", renderLink);
+        });
+
+        function buildUrl() {
+          const base = window.location.href.split("?")[0].split("#")[0];
+          const to = bTo.value.trim();
+          const from = bFrom.value.trim();
+          const wish = bWish.value.trim();
+          const qrimg = sanitizeImgUrl(bQrImg.value.trim());
+
+          if (bHide.checked) {
+            const payload = { m: state.m, g: state.g, q: state.q };
+            if (to) payload.t = to;
+            if (from) payload.f = from;
+            if (wish) payload.w = wish;
+            if (state.q === "real" && qrimg) payload.i = qrimg;
+            return `${base}?d=${b64urlEncode(JSON.stringify(payload))}`;
+          }
+
+          const p = new URLSearchParams();
+          p.set("mode", state.m);
+          p.set("game", state.g);
+          if (to) p.set("to", to);
+          if (from) p.set("from", from);
+          if (wish) p.set("wish", wish);
+          if (state.q !== "troll") p.set("qr", state.q);
+          if (state.q === "real" && qrimg && qrimg !== "qr.png") p.set("qrimg", qrimg);
+          return `${base}?${p.toString()}`;
+        }
+
+        function renderLink() {
+          bLinkOut.textContent = buildUrl();
+        }
+        renderLink();
+
+        async function copyText(text) {
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(text);
+              return true;
+            }
+          } catch (_) {}
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch (_) {}
+          ta.remove();
+          return ok;
+        }
+
+        const handleCopy = async () => {
+          const url = buildUrl();
+          bLinkOut.textContent = url;
+          const ok = await copyText(url);
+          showToast(ok ? "Đã copy link! Dán gửi ngay thôi ✨" : "Đã tạo link — hãy giữ tay để copy nhé!");
+        };
+
+        document.getElementById("bGenerateBtn").addEventListener("click", handleCopy);
+        document.getElementById("bCopyBtn").addEventListener("click", handleCopy);
+        document.getElementById("bPreviewBtn").addEventListener("click", () => {
+          window.open(buildUrl(), "_blank", "noopener") || (window.location.href = buildUrl());
+        });
+      }
+
+      /* =====================================================================
+       * 8. DIRECT QR TROLL LANDING (if someone scans the QR with another phone)
+       * ===================================================================== */
+      if (APP.qrDirect) {
+        document.body.dataset.stage = "finale";
+        startFireworks();
+        showScreen("screen-finale", "finale");
+        document.getElementById("finaleWish").textContent = MODE.qrTroll;
+        document.getElementById("receiptMeta").innerHTML = `<div>Loại: <strong>Lì xì bí mật</strong></div><div>Chế độ: ${escapeHtml(MODE.label)}</div>`;
+        document.getElementById("receiptLines").innerHTML = `<div class="receipt-row visible"><span>Trạng thái quét QR</span><span class="val">Dính bẫy 😄</span></div>`;
+        document.getElementById("receiptTotal").classList.add("visible");
+        document.getElementById("receiptTotalVal").textContent = "999.999.999đ (tinh thần)";
+        document.getElementById("receiptStamp").classList.add("stamped");
+        document.getElementById("receiptBarcode").classList.remove("visible");
+        document.getElementById("btnQr").classList.add("hidden");
+        /* =====================================================================
+       * 14. TEST / EXPORT SAFE HELPERS FOR CONFETTI & QR ON DIRECT VIEW
+       * ===================================================================== */
+      if (btnNo) {
+        btnNo.style.touchAction = "none";
+      }
+
+      document.getElementById("btnReplay").addEventListener("click", () => {
+          const p = new URLSearchParams({ mode: APP.mode });
+          window.location.href = `${window.location.pathname}?${p.toString()}`;
+        });
+        return;
+      }
+
+      /* =====================================================================
+       * 9. MAIN EXPERIENCE — STATE
+       * ===================================================================== */
+      let officialPrize = "";
+      let dodgeCount = 0;
+
+      // Screen 1 elements
+      const introRecipient = document.getElementById("introRecipient");
+      const introSender = document.getElementById("introSender");
+      introRecipient.textContent = APP.to || MODE.introFallback;
+      if (APP.from) {
+        introSender.textContent = `Từ: ${APP.from}`;
+        introSender.classList.remove("hidden");
+      }
+
+      const scanBtn = document.getElementById("scanBtn");
+      const scanBar = document.getElementById("scanBar");
+      const scanPct = document.getElementById("scanPct");
+      const scanLabel = document.getElementById("scanLabel");
+      const scanHint = document.getElementById("scanHint");
+      const errorAlert = document.getElementById("errorAlert");
+      const errorText = document.getElementById("errorText");
+      const btnAfterError = document.getElementById("btnAfterError");
+      const introCard = document.getElementById("introCard");
+
+      let scanProgress = 0;
+      let scanHolding = false;
+      let scanFrozen = false;
+      let scanRaf = null;
+      let lastTickPct = 0;
+      let quickTaps = 0;
+      let autoScanning = false;
+
+      function updateScanUI(p) {
+        scanBar.style.width = `${p.toFixed(1)}%`;
+        scanPct.textContent = p >= 99.9 ? "99.9%" : `${Math.floor(p)}%`;
+        scanBtn.style.setProperty("--prog", `${p.toFixed(1)}%`);
+      }
+
+      function triggerScanStuck() {
+        scanFrozen = true;
+        scanHolding = false;
+        autoScanning = false;
+        scanBtn.classList.remove("is-holding");
+        scanBtn.classList.add("is-stuck");
+        updateScanUI(99.9);
+        scanLabel.textContent = "Phát hiện bất thường...";
+        scanHint.textContent = "Ơ kìa, đứng hình luôn rồi!";
+        introCard.classList.add("is-shaking");
+        setTimeout(() => introCard.classList.remove("is-shaking"), 520);
+        sfx("error");
+        try { if (navigator.vibrate) navigator.vibrate([40, 40, 80]); } catch (_) {}
+
+        setTimeout(() => {
+          errorText.textContent = MODE.errorText;
+          btnAfterError.textContent = MODE.errorBtn;
+          errorAlert.classList.add("show");
+        }, 380);
+      }
+
+      function stepScan() {
+        if (scanFrozen) return;
+        if (scanHolding || autoScanning) {
+          // Fast up to 85%, then suspense crawl to 99.9%
+          const step = scanProgress < 80 ? 1.45 : scanProgress < 95 ? 0.65 : 0.35;
+          scanProgress = Math.min(99.9, scanProgress + step);
+          if (scanProgress - lastTickPct >= 14) {
+            lastTickPct = scanProgress;
+            sfx("tick", scanProgress / 100);
+          }
+          scanLabel.textContent = scanProgress < 50
+            ? "Đang quét năng lượng 2027..."
+            : scanProgress < 88
+              ? "Đang kiểm tra nhân phẩm..."
+              : "Sắp mở khoá rồi...";
+          updateScanUI(scanProgress);
+          if (scanProgress >= 99.9) {
+            triggerScanStuck();
+            return;
+          }
+          scanRaf = requestAnimationFrame(stepScan);
+        } else if (scanProgress > 0) {
+          scanProgress = Math.max(0, scanProgress - 1.8);
+          updateScanUI(scanProgress);
+          if (scanProgress > 0) scanRaf = requestAnimationFrame(stepScan);
+          else scanLabel.textContent = "Sẵn sàng xác thực vận khí...";
+        }
+      }
+
+      function startHold(e) {
+        if (scanFrozen) return;
+        e.preventDefault();
+        ensureAudio();
+        scanHolding = true;
+        scanBtn.classList.add("is-holding");
+        scanHint.textContent = "Giữ yên nhé... đang quét...";
+        cancelAnimationFrame(scanRaf);
+        scanRaf = requestAnimationFrame(stepScan);
+      }
+
+      function endHold() {
+        if (scanFrozen || autoScanning) return;
+        if (!scanHolding) return;
+        scanHolding = false;
+        scanBtn.classList.remove("is-holding");
+        if (scanProgress < 35) {
+          quickTaps++;
+          if (quickTaps >= 2) {
+            // Accessibility fallback for impatient / tap-only users
+            autoScanning = true;
+            scanBtn.classList.add("is-holding");
+            scanHint.textContent = "Thôi để hệ thống quét giùm luôn ✨";
+            cancelAnimationFrame(scanRaf);
+            scanRaf = requestAnimationFrame(stepScan);
+            return;
+          }
+          scanHint.textContent = "Chạm giữ thêm chút nữa nha (tầm 1.5 giây)!";
+        } else {
+          scanHint.textContent = "Gần xong rồi, giữ lại chút nhé!";
+        }
+      }
+
+      scanBtn.addEventListener("pointerdown", startHold);
+      window.addEventListener("pointerup", endHold);
+      window.addEventListener("pointercancel", endHold);
+      scanBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      btnAfterError.addEventListener("click", () => {
+        ensureAudio();
+        sfx("win");
+        initContract();
+        showScreen("screen-contract", "play");
+      });
+
+      /* =====================================================================
+       * 10. SCREEN 2 — RUNAWAY "KHÔNG" BUTTON
+       * ===================================================================== */
+      const contractMeme = document.getElementById("contractMeme");
+      const contractQuestion = document.getElementById("contractQuestion");
+      const contractReact = document.getElementById("contractReact");
+      const btnYes = document.getElementById("btnYes");
+      const btnNo = document.getElementById("btnNo");
+      const dodgeCounter = document.getElementById("dodgeCounter");
+
+      function initContract() {
+        dodgeCount = 0;
+        const actions = document.querySelector(".contract-actions");
+        if (actions && btnNo.parentNode !== actions) actions.appendChild(btnNo);
+        contractMeme.textContent = MODE.dodgeEmojis[0];
+        contractQuestion.textContent = MODE.question;
+        contractReact.textContent = "Chọn thật lòng nhé, năm mới không nói dối đâu!";
+        btnYes.textContent = MODE.yesText;
+        btnYes.style.transform = "scale(1)";
+        btnYes.classList.remove("is-hero");
+        btnNo.textContent = MODE.noText;
+        btnNo.classList.remove("is-floating", "is-gone");
+        btnNo.style.left = "";
+        btnNo.style.top = "";
+        dodgeCounter.textContent = "";
+      }
+
+      function rectsOverlap(a, b, pad = 12) {
+        return !(
+          a.right + pad < b.left ||
+          a.left - pad > b.right ||
+          a.bottom + pad < b.top ||
+          a.top - pad > b.bottom
+        );
+      }
+
+      let lastDodgeAt = 0;
+      function dodgeNo(e) {
+        if (dodgeCount >= 6) return;
+        const now = Date.now();
+        if (now - lastDodgeAt < 180) return;
+        lastDodgeAt = now;
+        if (e) e.preventDefault();
+        ensureAudio();
+
+        const msg = MODE.dodges[dodgeCount];
+        dodgeCount++;
+        sfx("boing");
+
+        contractReact.textContent = msg;
+        contractMeme.textContent = MODE.dodgeEmojis[Math.min(dodgeCount, MODE.dodgeEmojis.length - 1)];
+        contractMeme.classList.remove("pop");
+        void contractMeme.offsetWidth;
+        contractMeme.classList.add("pop");
+
+        const scale = 1 + Math.min(dodgeCount, 6) * 0.05;
+        btnYes.style.transform = `scale(${scale.toFixed(2)})`;
+        dodgeCounter.textContent = dodgeCount < 6 ? `Đã bấm hụt: ${dodgeCount} / 6` : "Nút \"Không\" đã đầu hàng ✨";
+
+        if (dodgeCount >= 6) {
+          btnNo.classList.add("is-gone");
+          btnYes.classList.add("is-hero");
+          return;
+        }
+
+        // Move inside safe viewport bounds, avoiding the Yes button & mute toggle
+        const rectNo = btnNo.getBoundingClientRect();
+        const rectYes = btnYes.getBoundingClientRect();
+        const pad = 16;
+        const topSafe = 72;
+        const bottomSafe = 28;
+        const maxX = Math.max(pad, window.innerWidth - rectNo.width - pad);
+        const maxY = Math.max(topSafe, window.innerHeight - rectNo.height - bottomSafe);
+
+        let x = pad, y = topSafe;
+        for (let attempt = 0; attempt < 25; attempt++) {
+          const cx = pad + Math.random() * (maxX - pad);
+          const cy = topSafe + Math.random() * (maxY - topSafe);
+          const candidate = { left: cx, top: cy, right: cx + rectNo.width, bottom: cy + rectNo.height };
+          const distFromPrev = Math.hypot(cx - rectNo.left, cy - rectNo.top);
+          if (!rectsOverlap(candidate, rectYes, 18) && (distFromPrev > 70 || attempt > 15)) {
+            x = cx;
+            y = cy;
+            break;
+          }
+        }
+
+        // Move directly under body so ancestor transforms/overflow never clip position:fixed
+        if (btnNo.parentNode !== document.body) {
+          document.body.appendChild(btnNo);
+        }
+        btnNo.classList.add("is-floating");
+        btnNo.style.left = `${Math.round(x)}px`;
+        btnNo.style.top = `${Math.round(y)}px`;
+      }
+
+      btnNo.addEventListener("pointerdown", dodgeNo);
+      btnNo.addEventListener("click", dodgeNo);
+      if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        btnNo.addEventListener("mouseenter", dodgeNo);
+      }
+
+      btnYes.addEventListener("click", () => {
+        ensureAudio();
+        sfx("win");
+        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.48, 52);
+        setTimeout(() => {
+          if (APP.game === "vongquay") {
+            initWheel();
+            showScreen("screen-vongquay", "play");
+          } else {
+            initBlindBox();
+            showScreen("screen-tuimu", "play");
+          }
+        }, 280);
+      });
+
+      /* =====================================================================
+       * 11. SCREEN 3A — XÉ TÚI MÙ 2027 (BLIND BOX)
+       * ===================================================================== */
+      function initBlindBox() {
+        const grid = document.getElementById("pouchGrid");
+        const revealCard = document.getElementById("revealCard");
+        const revealTier = document.getElementById("revealTier");
+        const revealOfficial = document.getElementById("revealOfficial");
+        const revealTitle = document.getElementById("revealTitle");
+        const revealDesc = document.getElementById("revealDesc");
+        const btnNext = document.getElementById("btnToFinaleFromBox");
+        const sub = document.getElementById("tuimuSub");
+
+        grid.innerHTML = "";
+        revealCard.classList.remove("show", "tier-SSR", "tier-SR", "tier-R");
+        btnNext.classList.add("hidden");
+        sub.textContent = "Chạm vào túi bất kỳ để xé (túi đầu tiên là quà chính thức ghi vào hoá đơn!)";
+
+        // Shuffle cards for this session, ensuring first pull feels generous
+        const pool = MODE.boxes.slice().sort(() => Math.random() - 0.5);
+        const ssrIdx = pool.findIndex((c) => c.tier === "SSR");
+        let openedCount = 0;
+
+        for (let i = 0; i < 6; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pouch";
+          btn.innerHTML = `<span class="pouch-emoji">${APP.mode === "ny" ? "💌" : APP.mode === "mm" ? "💜" : "🧧"}</span><span class="pouch-label">Túi #${i + 1} · ???</span>`;
+          let assignedCard = null;
+          let busy = false;
+
+          btn.addEventListener("click", () => {
+            ensureAudio();
+            if (busy) return;
+            if (assignedCard) {
+              // Re-inspect an already opened card
+              showCard(assignedCard, btn.classList.contains("is-official"));
+              return;
+            }
+            busy = true;
+            btn.classList.add("is-ripping");
+            sfx("rip");
+
+            setTimeout(() => {
+              btn.classList.remove("is-ripping");
+              // First pull: 65% chance SSR, 35% chance SR/R
+              if (openedCount === 0 && ssrIdx !== -1 && Math.random() < 0.65) {
+                const picked = pool.splice(pool.findIndex((c) => c.tier === "SSR"), 1)[0];
+                assignedCard = picked;
+              } else {
+                assignedCard = pool.shift() || MODE.boxes[i % MODE.boxes.length];
+              }
+              openedCount++;
+              const isOfficial = openedCount === 1;
+              if (isOfficial) {
+                officialPrize = `[${assignedCard.tier}] ${assignedCard.title}`;
+                btn.classList.add("is-official");
+                sub.textContent = "Đã chốt quà chính thức! Có thể xé thêm cho vui hoặc qua Hóa đơn nhé ✨";
+                btnNext.classList.remove("hidden");
+              }
+
+              btn.classList.add("is-opened");
+              btn.innerHTML = `<span class="pouch-emoji">${assignedCard.tier === "SSR" ? "🌟" : assignedCard.tier === "SR" ? "✨" : "🎁"}</span><span class="pouch-mini-title">${escapeHtml(assignedCard.title)}</span>`;
+
+              showCard(assignedCard, isOfficial);
+              sfx("win");
+              if (assignedCard.tier === "SSR") {
+                const r = btn.getBoundingClientRect();
+                burstConfetti(r.left + r.width / 2, r.top + r.height / 2, 34);
+              }
+              busy = false;
+            }, 460);
+          });
+
+          grid.appendChild(btn);
+        }
+
+        function showCard(card, isOfficial) {
+          revealCard.className = `reveal-card show tier-${card.tier}`;
+          revealTier.textContent = card.tier;
+          revealOfficial.classList.toggle("hidden", !isOfficial);
+          revealTitle.textContent = card.title;
+          revealDesc.textContent = card.desc;
+        }
+
+        btnNext.onclick = () => {
+          ensureAudio();
+          showFinale();
+        };
+      }
+
+      /* =====================================================================
+       * 12. SCREEN 3B — VÒNG QUAY LÌ XÌ BỊP (RIGGED 2-SPIN WHEEL)
+       * ===================================================================== */
+      let wheelRot = 0;
+      let spinNum = 0;
+      let wheelBusy = false;
+
+      const wheelCanvas = document.getElementById("wheelCanvas");
+      const wctx = wheelCanvas.getContext("2d");
+      const wheelPointer = document.getElementById("wheelPointer");
+      const wheelHub = document.getElementById("wheelHub");
+      const btnWheelSpin = document.getElementById("btnWheelSpin");
+      const spinStatus = document.getElementById("spinStatus");
+
+      function drawWheel(rotRad) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cssSize = 310;
+        if (wheelCanvas.width !== cssSize * dpr) {
+          wheelCanvas.width = cssSize * dpr;
+          wheelCanvas.height = cssSize * dpr;
+        }
+        wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cx = cssSize / 2, cy = cssSize / 2;
+        const outerR = cssSize / 2 - 4;
+        const r = outerR - 14;
+        const slices = MODE.wheel.slices;
+        const arc = (Math.PI * 2) / slices.length;
+
+        wctx.clearRect(0, 0, cssSize, cssSize);
+
+        // Outer gold rim
+        const rimGrad = wctx.createLinearGradient(0, 0, cssSize, cssSize);
+        rimGrad.addColorStop(0, "#ffe89e");
+        rimGrad.addColorStop(0.5, "#d97706");
+        rimGrad.addColorStop(1, "#fef08a");
+        wctx.fillStyle = rimGrad;
+        wctx.beginPath();
+        wctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        wctx.fill();
+
+        // Slices
+        for (let i = 0; i < slices.length; i++) {
+          const a0 = rotRad + i * arc;
+          const a1 = a0 + arc;
+          wctx.fillStyle = slices[i].color;
+          wctx.beginPath();
+          wctx.moveTo(cx, cy);
+          wctx.arc(cx, cy, r, a0, a1);
+          wctx.closePath();
+          wctx.fill();
+
+          wctx.strokeStyle = "rgba(255, 240, 200, 0.5)";
+          wctx.lineWidth = 1.5;
+          wctx.stroke();
+
+          // Label
+          wctx.save();
+          wctx.translate(cx, cy);
+          wctx.rotate(a0 + arc / 2);
+          wctx.textAlign = "right";
+          wctx.textBaseline = "middle";
+          wctx.fillStyle = "#fffaf0";
+          wctx.font = "700 12.5px 'Be Vietnam Pro', sans-serif";
+          const lines = slices[i].label.split("\n");
+          const lh = 15;
+          lines.forEach((line, li) => {
+            const yOff = (li - (lines.length - 1) / 2) * lh;
+            wctx.fillText(line, r - 14, yOff);
+          });
+          wctx.restore();
+        }
+
+        // Fairy lights on rim
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          const lx = cx + Math.cos(a) * (outerR - 7);
+          const ly = cy + Math.sin(a) * (outerR - 7);
+          wctx.fillStyle = i % 2 === 0 ? "#ffffff" : "#fde047";
+          wctx.beginPath();
+          wctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+          wctx.fill();
+        }
+      }
+
+      function initWheel() {
+        spinNum = 0;
+        wheelBusy = false;
+        wheelRot = 0;
+        wheelHub.disabled = false;
+        btnWheelSpin.disabled = false;
+        btnWheelSpin.textContent = "Quay ngay 🎰";
+        spinStatus.textContent = "Lượt quay: 1 / 2 · Chạm nút QUAY ở giữa";
+        drawWheel(wheelRot);
+      }
+
+      function spinWheel() {
+        if (wheelBusy || spinNum >= 2) return;
+        ensureAudio();
+        wheelBusy = true;
+        wheelHub.disabled = true;
+        btnWheelSpin.disabled = true;
+
+        const isFirst = spinNum === 0;
+        const arc = (Math.PI * 2) / 8;
+
+        // Spin 1: target slice 1 at f = 0.94 (literally 2.7° past jackpot slice 2!)
+        // Spin 2: target slice 7 cleanly at center (f = 0.5)
+        const targetIdx = isFirst ? 1 : 7;
+        const frac = isFirst ? 0.94 : 0.5;
+        const desiredMod = ((-Math.PI / 2 - (targetIdx + frac) * arc) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        const curMod = ((wheelRot % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const deltaMod = (desiredMod - curMod + Math.PI * 2) % (Math.PI * 2);
+        const spins = isFirst ? 6 : 5;
+        const startRot = wheelRot;
+        const totalDelta = spins * Math.PI * 2 + deltaMod;
+        const duration = isFirst ? 4400 : 3800;
+        let t0 = null;
+        let lastSlice = -1;
+
+        function anim(ts) {
+          if (!t0) t0 = ts;
+          const p = Math.min((ts - t0) / duration, 1);
+          // Smooth quintic ease-out for dramatic slow creep across the jackpot border
+          const eased = 1 - Math.pow(1 - p, 4);
+          wheelRot = startRot + totalDelta * eased;
+          drawWheel(wheelRot);
+
+          const pointerLocal = ((-Math.PI / 2 - wheelRot) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const curSlice = Math.floor(pointerLocal / arc);
+          if (curSlice !== lastSlice) {
+            lastSlice = curSlice;
+            sfx("wheelTick");
+            wheelPointer.classList.add("tick");
+            setTimeout(() => wheelPointer.classList.remove("tick"), 55);
+          }
+
+          if (p < 1) {
+            requestAnimationFrame(anim);
+          } else {
+            wheelBusy = false;
+            spinNum++;
+            if (isFirst) {
+              sfx("error");
+              openModal(`
+                <div style="font-size:44px;margin-bottom:6px;">😅</div>
+                <h3 style="margin:0 0 8px;color:#fde047;font-size:20px;">Ối trời ơi, suýt nữa thôi!</h3>
+                <p style="font-size:14.5px;line-height:1.55;margin:0 0 18px;color:#fff6e8;">${MODE.wheel.spin1Msg}</p>
+                <button id="mSpin2Btn" class="btn btn-primary btn-block" type="button">Quay tiếp lượt 2 🎰</button>
+              `, {
+                closeable: false
+              });
+              spinStatus.textContent = "Lượt quay: 2 / 2 · Lượt cuối chắc chắn có bùa xịn!";
+              btnWheelSpin.textContent = "Quay lượt 2 (gỡ gạc) 🎰";
+              wheelHub.disabled = false;
+              btnWheelSpin.disabled = false;
+              document.getElementById("mSpin2Btn").onclick = () => {
+                closeModal();
+                setTimeout(spinWheel, 220);
+              };
+            } else {
+              officialPrize = `[SSR] ${MODE.wheel.spin2Title}`;
+              sfx("win");
+              burstConfetti(window.innerWidth / 2, window.innerHeight * 0.42, 60);
+              openModal(`
+                <div style="font-size:46px;margin-bottom:6px;">🎊</div>
+                <span class="tier-badge" style="background:linear-gradient(90deg,#fde047,#fb923c);color:#3b0f00;">SSR · ĐẶC BIỆT</span>
+                <h3 style="margin:6px 0 8px;color:#ffe29a;font-size:21px;">${escapeHtml(MODE.wheel.spin2Title)}</h3>
+                <p style="font-size:14.5px;line-height:1.55;margin:0 0 18px;color:#fff6e8;">${MODE.wheel.spin2Msg}</p>
+                <button id="mToFinaleBtn" class="btn btn-primary btn-block" type="button">Xem Hóa Đơn Tổng Kết 2026 →</button>
+              `, { closeable: false });
+              document.getElementById("mToFinaleBtn").onclick = () => {
+                closeModal();
+                showFinale();
+              };
+            }
+          }
+        }
+        requestAnimationFrame(anim);
+      }
+
+      wheelHub.addEventListener("click", spinWheel);
+      btnWheelSpin.addEventListener("click", spinWheel);
+
+      /* =====================================================================
+       * 13. SCREEN 4 — FINALE, THERMAL RECEIPT & QR MODAL
+       * ===================================================================== */
+      function buildBarcodeSvg(codeText) {
+        const svg = document.getElementById("barcodeSvg");
+        let seed = 0;
+        for (let i = 0; i < codeText.length; i++) seed = (seed * 31 + codeText.charCodeAt(i)) >>> 0;
+        const next = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+        let x = 6, rects = "";
+        while (x < 204) {
+          const w = next() < 0.25 ? 4 : next() < 0.5 ? 2 : 1.5;
+          rects += `<rect x="${x.toFixed(1)}" y="0" width="${w}" height="38" fill="#231f20"/>`;
+          x += w + (next() < 0.45 ? 2.6 : 1.7);
+        }
+        svg.innerHTML = rects;
+      }
+
+      function showFinale() {
+        showScreen("screen-finale", "finale");
+        startFireworks();
+
+        // Populate receipt meta
+        const num = String(Math.floor(1000 + Math.random() * 9000));
+        const code = `2027-${num}`;
+        const displayTo = APP.to || MODE.defaultTo;
+        document.getElementById("receiptMeta").innerHTML = `
+          <div>Khách hàng: <strong>${escapeHtml(displayTo)}</strong></div>
+          <div>Phân loại: ${escapeHtml(MODE.label)} · ${APP.game === "vongquay" ? "Vòng quay" : "Túi mù"}</div>
+          ${APP.from ? `<div>Người lập bill: ${escapeHtml(APP.from)}</div>` : ""}
+          <div>Mã đơn: ${code}</div>
+        `;
+
+        const linesWrap = document.getElementById("receiptLines");
+        linesWrap.innerHTML = "";
+        const allRows = MODE.billLines.map(([k, v]) => ({ k, v, prize: false }));
+        if (officialPrize) {
+          allRows.push({ k: "Quà đã chốt", v: officialPrize, prize: true });
+        }
+
+        const els = allRows.map((row) => {
+          const d = document.createElement("div");
+          d.className = `receipt-row${row.prize ? " is-prize" : ""}`;
+          d.innerHTML = `<span>${escapeHtml(row.k)}</span><span class="val">${escapeHtml(row.v)}</span>`;
+          linesWrap.appendChild(d);
+          return d;
+        });
+
+        const totalEl = document.getElementById("receiptTotal");
+        const stampEl = document.getElementById("receiptStamp");
+        const bcEl = document.getElementById("receiptBarcode");
+        totalEl.classList.remove("visible");
+        stampEl.classList.remove("stamped");
+        bcEl.classList.remove("visible");
+        document.getElementById("receiptTotalVal").textContent = MODE.billTotal;
+        stampEl.textContent = MODE.stamp;
+        document.getElementById("receiptCodeTxt").textContent = code;
+        buildBarcodeSvg(code);
+
+        document.getElementById("finaleWish").textContent = APP.wish || MODE.wish;
+
+        // Print animation line-by-line
+        els.forEach((el, idx) => {
+          setTimeout(() => {
+            el.classList.add("visible");
+            sfx("print");
+          }, 260 + idx * 290);
+        });
+        const afterRows = 260 + els.length * 290 + 180;
+        setTimeout(() => { totalEl.classList.add("visible"); sfx("print"); }, afterRows);
+        setTimeout(() => { bcEl.classList.add("visible"); }, afterRows + 220);
+        setTimeout(() => { stampEl.classList.add("stamped"); sfx("pop"); }, afterRows + 460);
+
+        // QR button visibility & behavior
+        const btnQr = document.getElementById("btnQr");
+        if (APP.qrMode === "off") {
+          btnQr.classList.add("hidden");
+        } else {
+          btnQr.classList.remove("hidden");
+          btnQr.textContent = APP.qrMode === "real" ? "💸 Mở QR lì xì" : "🎁 Quét QR nhận lì xì bí mật";
+          btnQr.onclick = openQrModal;
+        }
+      }
+
+      function openQrModal() {
+        ensureAudio();
+        if (APP.qrMode === "real") {
+          openModal(`
+            <div style="font-size:28px;margin-bottom:4px;">🧧</div>
+            <h3 style="margin:0 0 6px;color:#ffe29a;font-size:19px;">QR Lì Xì Đầu Năm 2027</h3>
+            <p style="font-size:13px;color:rgba(255,240,220,0.82);margin:0;">Chúc mừng năm mới — lì xì tùy tâm (không chuyển cũng vẫn thương!)</p>
+            <div class="qr-frame" id="realQrFrame">
+              <img id="realQrImg" src="${escapeHtml(APP.qrImg)}" alt="Mã QR lì xì" />
+            </div>
+            <p id="qrErrMsg" class="hidden" style="font-size:12.5px;color:#fca5a5;margin:6px 0 0;">
+              Chưa tìm thấy ảnh <code>${escapeHtml(APP.qrImg)}</code>. Hãy đặt file <code>qr.png</code> cạnh <code>index.html</code> hoặc dán link ảnh trong trang <code>?tao=1</code>!
+            </p>
+            <button id="qrDoneBtn" class="btn btn-primary btn-block" style="margin-top:10px;" type="button">Đóng lại</button>
+          `);
+          const img = document.getElementById("realQrImg");
+          img.onerror = () => {
+            img.classList.add("hidden");
+            document.getElementById("qrErrMsg").classList.remove("hidden");
+          };
+          document.getElementById("qrDoneBtn").onclick = closeModal;
+          return;
+        }
+
+        // QR Troll mode: generate a REAL scannable QR code!
+        const isHttp = /^https?:/i.test(window.location.protocol);
+        const qrPayload = isHttp
+          ? `${window.location.origin}${window.location.pathname}?mode=${APP.mode}&qrview=1`
+          : `Chuc mung nam moi 2027! Li xi tinh than 999.999.999d!`;
+        const svgStr = QR.toSvg(qrPayload, "#2a0e18");
+
+        openModal(`
+          <div style="font-size:28px;margin-bottom:4px;">🎁</div>
+          <h3 style="margin:0 0 6px;color:#ffe29a;font-size:19px;">Mã QR Lì Xì Bí Mật</h3>
+          <p style="font-size:13px;color:rgba(255,240,220,0.82);margin:0;">Đưa điện thoại khác quét thử hoặc <strong>chạm thẳng vào mã QR</strong>!</p>
+          <div class="qr-frame" id="trollQrTap" title="Chạm để nhận lì xì">
+            ${svgStr}
+          </div>
+          <div id="qrRevealBox" class="qr-reveal-box">
+            <div style="font-size:24px;margin-bottom:4px;">🤡🎉</div>
+            ${escapeHtml(MODE.qrTroll)}
+          </div>
+          <button id="qrTapBtn" class="btn btn-primary btn-block" style="margin-top:10px;" type="button">Chạm để mở khoá QR ✨</button>
+        `);
+
+        const reveal = () => {
+          const box = document.getElementById("qrRevealBox");
+          if (box.classList.contains("show")) return;
+          box.classList.add("show");
+          document.getElementById("qrTapBtn").textContent = "Đóng lại 😂";
+          document.getElementById("qrTapBtn").onclick = closeModal;
+          sfx("win");
+          burstConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 42);
+        };
+        document.getElementById("trollQrTap").onclick = reveal;
+        document.getElementById("qrTapBtn").onclick = reveal;
+      }
+
+      // Tap sky on finale screen to launch extra fireworks
+      document.getElementById("screen-finale").addEventListener("click", (e) => {
+        if (e.target.closest("button, a, .receipt, .wish-card")) return;
+        ensureAudio();
+        launchFirework(e.clientX, e.clientY, true);
+      });
+
+      /* =====================================================================
+       * 14. TEST / EXPORT SAFE HELPERS FOR CONFETTI & QR ON DIRECT VIEW
+       * ===================================================================== */
+      if (btnNo) {
+        btnNo.style.touchAction = "none";
+      }
+
+      document.getElementById("btnReplay").addEventListener("click", () => {
+        ensureAudio();
+        scanProgress = 0;
+        scanHolding = false;
+        scanFrozen = false;
+        autoScanning = false;
+        quickTaps = 0;
+        lastTickPct = 0;
+        officialPrize = "";
+        scanBtn.classList.remove("is-holding", "is-stuck");
+        scanHint.textContent = "Chạm giữ 2 giây để mở khoá lộc 2027 ✨";
+        scanLabel.textContent = "Sẵn sàng xác thực vận khí...";
+        updateScanUI(0);
+        errorAlert.classList.remove("show");
+        fxMode = "embers";
+        if (fwTimer) { clearInterval(fwTimer); fwTimer = null; }
+        floaters = [];
+        particles = [];
+        showScreen("screen-intro", "intro");
+      });
+    })();
+  </script>
+</body>
+</html>
